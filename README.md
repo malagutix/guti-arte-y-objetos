@@ -4,7 +4,8 @@ Tienda web de Guti, artista de Mar del Plata que hace obras con materiales recic
 El sitio muestra las obras y el cliente arma un pedido que se registra en la base y **se cierra por
 WhatsApp** (no hay pagos online). El artista administra obras, pedidos y consultas desde `/admin`.
 
-El plan completo (requisitos, decisiones y hoja de ruta) está en [PLAN.md](PLAN.md).
+El plan completo (requisitos, decisiones y hoja de ruta) está en [PLAN.md](PLAN.md) y lo que falta
+hacer, en [PENDIENTES.md](PENDIENTES.md).
 
 ## Stack
 
