@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1500" width="1200" height="1500">
+<defs>
+  <filter id="grano" x="0" y="0" width="100%" height="100%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="3" stitchTiles="stitch"/>
+    <feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.22 0"/>
+  </filter>
+  <filter id="papel" x="0" y="0" width="100%" height="100%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.012" numOctaves="4" seed="7"/>
+    <feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.18 0"/>
+  </filter>
+  <radialGradient id="luz" cx="50%" cy="45%" r="55%">
+    <stop offset="0" stop-color="#fff3c4" stop-opacity="0.95"/>
+    <stop offset="0.5" stop-color="#f2c65b" stop-opacity="0.45"/>
+    <stop offset="1" stop-color="#f2c65b" stop-opacity="0"/>
+  </radialGradient>
+</defs>
+<rect width="100%" height="100%" fill="#d8cdb8"/>
+<rect width="100%" height="100%" filter="url(#papel)"/>
+<g >
+<rect x="0" y="980" width="1200" height="520" fill="#8b6a45"/>
+<rect x="0" y="1000" width="1200" height="6" fill="#6f532f" opacity="0.6"/><rect x="0" y="1080" width="1200" height="6" fill="#6f532f" opacity="0.6"/><rect x="0" y="1160" width="1200" height="6" fill="#6f532f" opacity="0.6"/><rect x="0" y="1240" width="1200" height="6" fill="#6f532f" opacity="0.6"/><rect x="0" y="1320" width="1200" height="6" fill="#6f532f" opacity="0.6"/><rect x="0" y="1400" width="1200" height="6" fill="#6f532f" opacity="0.6"/>
+<rect x="80" y="260" width="1040" height="22" fill="#6f532f"/>
+<rect x="80" y="560" width="1040" height="22" fill="#6f532f"/>
+<rect x="120" y="150" width="90" height="110" rx="14" fill="#2e5a4c" fill-opacity="0.85"/><rect x="260" y="170" width="90" height="90" rx="14" fill="#b8923a" fill-opacity="0.85"/><rect x="400" y="150" width="90" height="110" rx="14" fill="#c9c9c2" fill-opacity="0.85"/><rect x="560" y="170" width="90" height="90" rx="14" fill="#b4532a" fill-opacity="0.85"/><rect x="720" y="150" width="90" height="110" rx="14" fill="#2e5a4c" fill-opacity="0.85"/><rect x="880" y="170" width="90" height="90" rx="14" fill="#b8923a" fill-opacity="0.85"/><rect x="1000" y="150" width="90" height="110" rx="14" fill="#c9c9c2" fill-opacity="0.85"/>
+<circle cx="140" cy="500" r="50" fill="#c9c9c2"/><circle cx="330" cy="500" r="58" fill="#b4532a"/><circle cx="520" cy="500" r="66" fill="#b8923a"/><circle cx="700" cy="500" r="50" fill="#c9c9c2"/><circle cx="900" cy="500" r="58" fill="#b4532a"/>
+<polygon points="390,880 389.2300375236429,891.7473572998047 374.7626589547739,900.0325940909352 371.5082758163736,909.619697665058 377.9422863405995,925 371.4018006262112,934.7885286107849 354.7300648638388,934.7300648638388 347.118134605275,941.4055485385416 345,957.9422863405995 334.44150891285807,963.1491579260158 320.0325940909351,954.7626589547739 310.102727277832,956.7378322703329 300,970 288.25264270019534,969.230037523643 279.9674059090649,954.7626589547739 270.38030233494203,951.5082758163736 255.00000000000003,957.9422863405995 245.21147138921518,951.4018006262112 245.26993513616122,934.7300648638388 238.5944514614584,927.118134605275 222.05771365940052,925 216.8508420739842,914.4415089128581 225.23734104522612,900.0325940909352 223.26216772966706,890.1027272778321 210,880 210.76996247635705,868.2526427001953 225.23734104522612,859.967405909065 228.4917241836264,850.3803023349421 222.05771365940052,835 228.59819937378882,825.2114713892151 245.26993513616122,825.2699351361612 252.881865394725,818.5944514614584 254.99999999999994,802.0577136594005 265.5584910871419,796.8508420739843 279.9674059090649,805.2373410452261 289.897272722168,803.2621677296671 300,790 311.7473572998046,790.769962476357 320.03259409093505,805.2373410452261 329.6196976650579,808.4917241836264 345,802.0577136594005 354.78852861078485,808.5981993737888 354.7300648638388,825.2699351361612 361.4055485385416,832.881865394725 377.9422863405995,835 383.1491579260158,845.5584910871419 374.7626589547739,859.967405909065 376.73783227033294,869.897272722168" fill="#b8923a"/>
+<circle cx="300" cy="880" r="49.50000000000001" fill="none" stroke="#1d1a16" stroke-opacity="0.35" stroke-width="10"/>
+<circle cx="300" cy="880" r="16.2" fill="#1d1a16" fill-opacity="0.6"/>
+<rect x="620" y="840" width="380" height="30" rx="8" fill="#c9c9c2" transform="rotate(-8 800 855)"/>
+<rect x="560" y="830" width="90" height="60" rx="8" fill="#b4532a" transform="rotate(-8 800 855)"/></g>
+<rect width="100%" height="100%" filter="url(#grano)"/>
+<g transform="translate(60 1380) rotate(-2)">
+  <rect width="573" height="64" fill="#efe4c6" opacity="0.92"/>
+  <text x="30" y="42" font-family="ui-monospace, monospace" font-size="30" fill="#1d1a16" letter-spacing="2">FOTO DEL TALLER · PENDIENTE</text>
+</g>
+</svg>

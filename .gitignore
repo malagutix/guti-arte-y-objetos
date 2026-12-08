@@ -1,0 +1,21 @@
+# dependencias y build
+node_modules/
+dist/
+*.tsbuildinfo
+
+# Cloudflare / Wrangler (estado local de D1 y R2)
+.wrangler/
+.dev.vars
+.dev.vars.*
+!.dev.vars.example
+.env
+.env.*
+
+# backups de la base (pueden tener datos de clientes)
+backups/
+
+# varios
+*.log
+.DS_Store
+.vscode/*
+!.vscode/extensions.json

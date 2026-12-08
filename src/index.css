@@ -1,0 +1,151 @@
+@import "tailwindcss";
+
+/* Paleta tomada de los materiales de las obras: papel, cartón, óxido, vidrio de botella y latón. */
+@theme {
+  --font-display: "Bricolage Grotesque Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Figtree Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+
+  --color-papel: #f4efe6;
+  --color-papel-oscuro: #e9e1d2;
+  --color-carton: #c8a878;
+  --color-carton-oscuro: #8b6a45;
+  --color-cinta: #efe4c6;
+  --color-tinta: #1d1a16;
+  --color-tinta-suave: #4d463c;
+  --color-oxido: #b4532a;
+  --color-oxido-oscuro: #8f3f1f;
+  --color-vidrio: #2e5a4c;
+  --color-vidrio-oscuro: #22443a;
+  --color-laton: #b8923a;
+  --color-whatsapp: #1f7a4d;
+
+  --ease-suave: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+@layer base {
+  html {
+    -webkit-tap-highlight-color: transparent;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-papel font-sans text-tinta antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  /* Grano de papel muy sutil sobre todo el sitio. */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 60;
+    opacity: 0.35;
+    mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.45 0 0 0 0 0.38 0 0 0 0 0.28 0 0 0 0.16 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply font-display;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-oxido;
+  }
+
+  ::selection {
+    @apply bg-laton/40;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@utility contenedor {
+  @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
+}
+
+/* Botones */
+@utility boton {
+  @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-6 py-3 text-base font-semibold transition duration-200 ease-suave select-none disabled:cursor-not-allowed disabled:opacity-55;
+}
+@utility boton-primario {
+  @apply boton bg-oxido text-white shadow-[0_3px_0_0_var(--color-oxido-oscuro)] hover:bg-oxido-oscuro active:translate-y-[2px] active:shadow-none;
+}
+@utility boton-whatsapp {
+  @apply boton bg-whatsapp text-white shadow-[0_3px_0_0_#145737] hover:bg-[#186640] active:translate-y-[2px] active:shadow-none;
+}
+@utility boton-secundario {
+  @apply boton border-2 border-tinta bg-transparent text-tinta hover:bg-tinta hover:text-papel;
+}
+@utility boton-chico {
+  @apply min-h-10 px-4 py-2 text-sm;
+}
+
+@utility enlace {
+  @apply font-semibold text-oxido-oscuro underline decoration-oxido/40 decoration-2 underline-offset-4 transition-colors hover:decoration-oxido;
+}
+
+/* Etiqueta tipo cinta de papel */
+@utility cinta {
+  @apply inline-block -rotate-2 bg-cinta px-3 py-1 font-mono text-xs tracking-widest text-tinta uppercase shadow-[0_1px_2px_rgba(0,0,0,0.12)];
+  clip-path: polygon(2% 0, 98% 4%, 100% 96%, 0 100%);
+}
+
+/* Sello de estado (vendida / reservada) */
+@utility sello {
+  @apply inline-block -rotate-6 rounded-sm border-[3px] px-2.5 py-0.5 font-display text-sm font-extrabold tracking-[0.18em] uppercase;
+}
+
+/* Formularios */
+@utility campo-label {
+  @apply mb-1.5 block text-sm font-semibold text-tinta;
+}
+@utility campo-input {
+  @apply block w-full rounded-xl border-2 border-tinta/15 bg-white/80 px-4 py-3 text-base text-tinta transition placeholder:text-tinta-suave/60 focus:border-oxido focus:bg-white focus:outline-none aria-invalid:border-oxido;
+}
+@utility campo-error {
+  @apply mt-1.5 text-sm font-medium text-oxido-oscuro;
+}
+
+@utility tarjeta {
+  @apply rounded-2xl border border-tinta/10 bg-white/70 shadow-[0_1px_0_rgba(0,0,0,0.04)];
+}
+
+/* Tira de cinta adhesiva para las fotos "pegadas" del inicio */
+@utility tira {
+  @apply absolute h-7 w-24 bg-cinta/85 shadow-sm;
+  clip-path: polygon(3% 0, 97% 8%, 100% 92%, 0 100%);
+}
+
+@keyframes aparecer {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@utility animar-aparecer {
+  animation: aparecer 0.6s var(--ease-suave) both;
+}

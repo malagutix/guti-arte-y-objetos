@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1500" width="1200" height="1500">
+<defs>
+  <filter id="grano" x="0" y="0" width="100%" height="100%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="3" stitchTiles="stitch"/>
+    <feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.22 0"/>
+  </filter>
+  <filter id="papel" x="0" y="0" width="100%" height="100%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.012" numOctaves="4" seed="7"/>
+    <feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.18 0"/>
+  </filter>
+  <radialGradient id="luz" cx="50%" cy="45%" r="55%">
+    <stop offset="0" stop-color="#fff3c4" stop-opacity="0.95"/>
+    <stop offset="0.5" stop-color="#f2c65b" stop-opacity="0.45"/>
+    <stop offset="1" stop-color="#f2c65b" stop-opacity="0"/>
+  </radialGradient>
+</defs>
+<rect width="100%" height="100%" fill="#e7e1d4"/>
+<rect width="100%" height="100%" filter="url(#papel)"/>
+<g >
+<path d="M 160 780 Q 380 520 600 720 Q 820 520 1040 780 Q 820 640 600 820 Q 380 640 160 780 Z" fill="#b9b6ae"/>
+<ellipse cx="600" cy="790" rx="120" ry="70" fill="#f4efe6" stroke="#8b6a45" stroke-width="10"/>
+<path d="M 690 770 L 760 790 L 690 805 Z" fill="#b8923a"/>
+<circle cx="660" cy="770" r="10" fill="#1d1a16"/>
+<rect x="420" y="980" width="360" height="40" fill="#8b6a45"/>
+<rect x="590" y="860" width="20" height="120" fill="#8b6a45"/>
+<rect x="380" y="1020" width="440" height="140" fill="#a57c4f"/>
+<rect x="380" y="1030" width="440" height="4" fill="#7a5a33" opacity="0.6"/><rect x="380" y="1056" width="440" height="4" fill="#7a5a33" opacity="0.6"/><rect x="380" y="1082" width="440" height="4" fill="#7a5a33" opacity="0.6"/><rect x="380" y="1108" width="440" height="4" fill="#7a5a33" opacity="0.6"/><rect x="380" y="1134" width="440" height="4" fill="#7a5a33" opacity="0.6"/></g>
+<rect width="100%" height="100%" filter="url(#grano)"/>
+<g transform="translate(60 1380) rotate(-2)">
+  <rect width="383" height="64" fill="#efe4c6" opacity="0.92"/>
+  <text x="30" y="42" font-family="ui-monospace, monospace" font-size="30" fill="#1d1a16" letter-spacing="2">IMAGEN DE EJEMPLO</text>
+</g>
+</svg>

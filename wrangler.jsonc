@@ -1,0 +1,37 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "guti-arte-y-objetos",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-12-01",
+  "observability": { "enabled": true },
+
+  // El build de React se sirve como assets estáticos. El Worker atiende primero
+  // la API, los medios de R2, el HTML de cada obra (para Open Graph), el sitemap y robots.txt.
+  "assets": {
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*", "/media/*", "/obras/*", "/sitemap.xml", "/robots.txt"],
+  },
+
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "guti-db",
+      // En local alcanza con cualquier valor. Para producción, reemplazalo por el id
+      // que devuelve `npx wrangler d1 create guti-db` (ver README).
+      "database_id": "00000000-0000-0000-0000-000000000000",
+      "migrations_dir": "db/migrations",
+    },
+  ],
+
+  "r2_buckets": [{ "binding": "MEDIA", "bucket_name": "guti-media" }],
+
+  "vars": {
+    "WHATSAPP_NUMBER": "5492236031432",
+    "INSTAGRAM_URL": "https://www.instagram.com/guti.arteyobjetos/",
+    "CATALOGO_URL": "https://wa.me/c/5492236031432",
+  },
+
+  // Secrets (no van acá): ADMIN_PASSWORD_HASH y SESSION_SECRET.
+  // En local: archivo .dev.vars. En producción: `npx wrangler secret put <NOMBRE>`.
+}

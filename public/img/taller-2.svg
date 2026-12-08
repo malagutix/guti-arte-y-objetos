@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1500" width="1200" height="1500">
+<defs>
+  <filter id="grano" x="0" y="0" width="100%" height="100%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="3" stitchTiles="stitch"/>
+    <feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.22 0"/>
+  </filter>
+  <filter id="papel" x="0" y="0" width="100%" height="100%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.012" numOctaves="4" seed="7"/>
+    <feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.18 0"/>
+  </filter>
+  <radialGradient id="luz" cx="50%" cy="45%" r="55%">
+    <stop offset="0" stop-color="#fff3c4" stop-opacity="0.95"/>
+    <stop offset="0.5" stop-color="#f2c65b" stop-opacity="0.45"/>
+    <stop offset="1" stop-color="#f2c65b" stop-opacity="0"/>
+  </radialGradient>
+</defs>
+<rect width="100%" height="100%" fill="#1d1a16"/>
+<rect width="100%" height="100%" filter="url(#papel)"/>
+<g >
+<circle cx="600" cy="700" r="460" fill="url(#luz)"/>
+<circle cx="140" cy="260" r="62" fill="#b4532a" stroke="#1d1a16" stroke-opacity="0.25" stroke-width="8"/><circle cx="320" cy="260" r="62" fill="#2e5a4c" stroke="#1d1a16" stroke-opacity="0.25" stroke-width="8"/><circle cx="500" cy="260" r="62" fill="#b8923a" stroke="#1d1a16" stroke-opacity="0.25" stroke-width="8"/><circle cx="680" cy="260" r="62" fill="#c9c9c2" stroke="#1d1a16" stroke-opacity="0.25" stroke-width="8"/><circle cx="860" cy="260" r="62" fill="#3e6f9c" stroke="#1d1a16" stroke-opacity="0.25" stroke-width="8"/><circle cx="1040" cy="260" r="62" fill="#b4532a" stroke="#1d1a16" stroke-opacity="0.25" stroke-width="8"/><circle cx="140" cy="460" r="62" fill="#2e5a4c" stroke="#1d1a16" stroke-opacity="0.25" stroke-width="8"/><circle cx="320" cy="460" r="62" fill="#b8923a" stroke="#1d1a16" stroke-opacity="0.25" stroke-width="8"/><circle cx="500" cy="460" r="62" fill="#c9c9c2" stroke="#1d1a16" stroke-opacity="0.25" stroke-width="8"/><circle cx="680" cy="460" r="62" fill="#3e6f9c" stroke="#1d1a16" stroke-opacity="0.25" stroke-width="8"/><circle cx="860" cy="460" r="62" fill="#b4532a" stroke="#1d1a16" stroke-opacity="0.25" stroke-width="8"/><circle cx="1040" cy="460" r="62" fill="#2e5a4c" stroke="#1d1a16" stroke-opacity="0.25" stroke-width="8"/><circle cx="140" cy="660" r="62" fill="#b8923a" stroke="#1d1a16" stroke-opacity="0.25" stroke-width="8"/><circle cx="320" cy="660" r="62" fill="#c9c9c2" stroke="#1d1a16" stroke-opacity="0.25" stroke-width="8"/><circle cx="500" cy="660" r="62" fill="#3e6f9c" stroke="#1d1a16" stroke-opacity="0.25" stroke-width="8"/><circle cx="680" cy="660" r="62" fill="#b4532a" stroke="#1d1a16" stroke-opacity="0.25" stroke-width="8"/><circle cx="860" cy="660" r="62" fill="#2e5a4c" stroke="#1d1a16" stroke-opacity="0.25" stroke-width="8"/><circle cx="1040" cy="660" r="62" fill="#b8923a" stroke="#1d1a16" stroke-opacity="0.25" stroke-width="8"/><circle cx="140" cy="860" r="62" fill="#c9c9c2" stroke="#1d1a16" stroke-opacity="0.25" stroke-width="8"/><circle cx="320" cy="860" r="62" fill="#3e6f9c" stroke="#1d1a16" stroke-opacity="0.25" stroke-width="8"/><circle cx="500" cy="860" r="62" fill="#b4532a" stroke="#1d1a16" stroke-opacity="0.25" stroke-width="8"/><circle cx="680" cy="860" r="62" fill="#2e5a4c" stroke="#1d1a16" stroke-opacity="0.25" stroke-width="8"/><circle cx="860" cy="860" r="62" fill="#b8923a" stroke="#1d1a16" stroke-opacity="0.25" stroke-width="8"/><circle cx="1040" cy="860" r="62" fill="#c9c9c2" stroke="#1d1a16" stroke-opacity="0.25" stroke-width="8"/><circle cx="140" cy="1060" r="62" fill="#3e6f9c" stroke="#1d1a16" stroke-opacity="0.25" stroke-width="8"/><circle cx="320" cy="1060" r="62" fill="#b4532a" stroke="#1d1a16" stroke-opacity="0.25" stroke-width="8"/><circle cx="500" cy="1060" r="62" fill="#2e5a4c" stroke="#1d1a16" stroke-opacity="0.25" stroke-width="8"/><circle cx="680" cy="1060" r="62" fill="#b8923a" stroke="#1d1a16" stroke-opacity="0.25" stroke-width="8"/><circle cx="860" cy="1060" r="62" fill="#c9c9c2" stroke="#1d1a16" stroke-opacity="0.25" stroke-width="8"/><circle cx="1040" cy="1060" r="62" fill="#3e6f9c" stroke="#1d1a16" stroke-opacity="0.25" stroke-width="8"/></g>
+<rect width="100%" height="100%" filter="url(#grano)"/>
+<g transform="translate(60 1380) rotate(-2)">
+  <rect width="573" height="64" fill="#efe4c6" opacity="0.92"/>
+  <text x="30" y="42" font-family="ui-monospace, monospace" font-size="30" fill="#1d1a16" letter-spacing="2">FOTO DEL TALLER · PENDIENTE</text>
+</g>
+</svg>
