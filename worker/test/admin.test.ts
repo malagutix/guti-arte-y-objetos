@@ -43,7 +43,7 @@ describe("admin de obras", () => {
       descripcion: "",
       materiales: "Latas",
       medidas: null,
-      anio: 2026,
+      anio: "2025",
       categoria: "Lámparas",
       precio: 1000,
       estado: "oculta",

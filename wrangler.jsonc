@@ -17,9 +17,7 @@
     {
       "binding": "DB",
       "database_name": "guti-db",
-      // En local alcanza con cualquier valor. Para producción, reemplazalo por el id
-      // que devuelve `npx wrangler d1 create guti-db` (ver README).
-      "database_id": "00000000-0000-0000-0000-000000000000",
+      "database_id": "a1df7c42-9b7e-442c-9cc8-8ff93b0def59",
       "migrations_dir": "db/migrations",
     },
   ],

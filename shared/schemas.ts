@@ -75,8 +75,6 @@ export const loginSchema = z.object({
   password: z.string().min(1, "Ingresá la contraseña.").max(200),
 });
 
-const anioActual = new Date().getFullYear();
-
 export const obraInputSchema = z.object({
   titulo: texto(1, 120, "el título", "El título"),
   slug: z
@@ -92,11 +90,18 @@ export const obraInputSchema = z.object({
   materiales: textoOpcional(500, "Los materiales"),
   medidas: textoOpcional(120, "Las medidas"),
   anio: z
-    .number()
-    .int()
-    .min(1950, "Revisá el año.")
-    .max(anioActual + 1, "Revisá el año.")
-    .nullable(),
+    .union([
+      z.number().int().min(1950).max(2100),
+      z
+        .string()
+        .trim()
+        .regex(/^\d{4}$/, "Revisá el año.")
+        .transform((valor) => Number(valor)),
+      z.literal(""),
+      z.null(),
+    ])
+    .transform((valor) => (valor === "" || valor == null ? null : valor))
+    .pipe(z.union([z.number().int().min(1950).max(2100), z.null()])),
   categoria: textoOpcional(60, "La categoría"),
   precio: z
     .number()

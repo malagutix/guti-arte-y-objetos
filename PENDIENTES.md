@@ -1,98 +1,79 @@
 # Pendientes
 
-Estado al 8 de diciembre de 2026: la primera versión funciona **en local** (pasos 1 a 7 de la hoja de
-ruta de [PLAN.md](PLAN.md)). Este archivo junta lo que falta, con el porqué de cada punto, para poder
-retomarlo más adelante. Cuando algo se termine, borralo de acá.
+Estado al 12 de diciembre de 2026: la primera versión funciona en producción en
+`https://guti-arte-y-objetos.guti-arte-y-objetos.workers.dev`.
 
 Prioridad: 🔴 bloquea el lanzamiento · 🟡 conviene antes de lanzar · 🟢 mejora para más adelante.
 
 ---
 
-## 1. Antes de seguir trabajando
+## Próximo paso recomendado
 
-### 🔴 Actualizar npm en cada máquina
-
-El npm 10.2.3 que viene con Nodist falla al instalar dependencias con
-`Cannot read properties of null (reading 'edgesOut')`. Es un bug de esa versión de npm, no del
-proyecto. La instalación inicial se hizo con `npx npm@11 install`.
-
-- Qué hacer: `nodist npm 11` (o `npm install -g npm@11`) y verificar con `npm -v`.
-- El compañero tiene que hacer lo mismo. Con npm 11, el `package.json` ya autoriza los scripts de
-  instalación que necesitan `workerd` y `esbuild` (campo `allowScripts`).
-
-### 🔴 Hacer el primer commit
-
-Todo el código está sin commitear en `main`. Como `main` va a quedar protegida (sección 11 del plan),
-conviene subir esta base y desde ahí trabajar con ramas y Pull Requests.
-
-- Revisar que `.dev.vars` **no** aparezca en `git status` (está en `.gitignore`: tiene la contraseña
-  local del admin).
-
-### 🟡 Configurar GitHub
-
-- Sumar al compañero como colaborador del repo `malagutix/guti-arte-y-objetos`.
-- Proteger `main`: exigir Pull Request, revisión y el check **CI** en verde
-  (`.github/workflows/ci.yml` corre formato, lint, typecheck, tests y build).
-- Cargar los puntos de este archivo como issues, si se prefiere llevar el backlog ahí.
+1. 🔴 Cambiar la contraseña de producción si fue compartida.
+2. 🔴 Hacer el primer commit y proteger `main` con revisión y CI verde.
+3. 🔴 Configurar el deploy automático desde `main`.
+4. 🔴 Completar las obras, textos y fotos reales.
+5. 🟡 Probar el pedido completo y la carga desde el celular.
+6. 🟡 Agregar la imagen OG de inicio y verificar WhatsApp e Instagram.
+7. 🟢 Decidir si comprar un dominio propio `.com`.
 
 ---
 
-## 2. Deploy a producción (paso 8 de la hoja de ruta)
+## 1. Antes del lanzamiento
 
-### 🔴 Cuenta de Cloudflare y recursos
+### 🔴 Cambiar la contraseña de producción
 
-Hace falta una cuenta de Cloudflare (gratis), creada con el mail personal y sin nada de Advenio. Pasos:
-
-1. `npx wrangler login`
-2. `npx wrangler d1 create guti-db` → copiar el `database_id` que devuelve y reemplazar el valor
-   `00000000-0000-0000-0000-000000000000` en `wrangler.jsonc`. Hoy es un valor de relleno que solo
-   sirve en local.
-3. `npx wrangler r2 bucket create guti-media`. R2 pide habilitarse en el panel y puede pedir una
-   tarjeta aunque el plan gratuito no cobre: revisarlo antes.
-4. `npm run db:migrate:remote` para crear las tablas.
-
-### 🔴 Secrets de producción
-
-Generar una contraseña **nueva** para el admin (no usar la de local, `guti-local-2026`) y cargar:
+Si se considera insegura por haber sido compartida, reemplazarla:
 
 ```bash
-npm run hash-password -- "contraseña-de-produccion"
+npm run hash-password -- "nueva-contraseña"
 npx wrangler secret put ADMIN_PASSWORD_HASH
-npx wrangler secret put SESSION_SECRET   # texto aleatorio de 32+ caracteres
 ```
 
-Si falta alguno, el login responde con un error 500 que explica cuál falta (a propósito, para no firmar
-sesiones con un secreto vacío).
+Conservar la nueva contraseña fuera del repositorio y de los mensajes.
+
+### 🔴 Hacer el primer commit
+
+Todo el proyecto tiene cambios sin commitear en `main`.
+
+- Revisar que `.dev.vars` no aparezca en `git status`.
+- Crear el commit base y subirlo al repositorio.
+
+### 🔴 Configurar GitHub
+
+- Sumar al compañero como colaborador del repo `malagutix/guti-arte-y-objetos`.
+- Proteger `main`: exigir Pull Request, revisión y CI verde.
+- Cargar este archivo como issues si se prefiere llevar el seguimiento desde GitHub.
+
+### 🔴 Actualizar npm en cada máquina
+
+El equipo debe usar npm 11 o más nuevo:
+
+```bash
+npm install -g npm@11
+npm -v
+```
+
+Con npm 11 se evita el error conocido de npm 10.2.3 al instalar scripts de `workerd` y `esbuild`.
+
+---
+
+## 2. Publicación continua
 
 ### 🔴 Deploy automático desde `main`
 
-El plan pide deploy automático al hacer merge. Hay dos caminos:
+El proyecto ya se desplegó manualmente en Cloudflare. Falta conectar la publicación continua.
 
-- **Workers Builds** (conectar el repo desde el panel de Cloudflare): no requiere guardar tokens en
-  GitHub. Comando de build: `npm run build`; comando de deploy: `npx wrangler deploy`.
-- **GitHub Actions** + `wrangler deploy`: requiere un token de API de Cloudflare como secret del repo.
+Opciones:
 
-Recomendado: Workers Builds, por simpleza.
+- **Workers Builds:** conectar el repositorio desde Cloudflare sin guardar tokens en GitHub.
+- **GitHub Actions:** guardar un token de API de Cloudflare como secret del repositorio.
 
-Nota: el build copia `.dev.vars` dentro de `dist/` (lo hace el plugin de Vite para `vite preview`).
-`dist/` no se sube a git, pero en el primer deploy conviene confirmar que esos valores no terminan en
-producción: los secrets reales tienen que salir de `wrangler secret put`.
+Para Workers Builds:
 
-### 🟡 Verificar en producción
-
-- Que la vista previa de un link de obra se vea bien en **WhatsApp** e **Instagram**. Las fotos se
-  guardan en WebP y hay que confirmar que WhatsApp lo muestra en la vista previa. Si no, generar
-  además una versión JPEG para `og:image` al subir la foto (en `src/lib/imagenes.ts`).
-  Para probar: <https://developers.facebook.com/tools/debug/>.
-- Que `robots.txt` y `sitemap.xml` usen el dominio real (los genera el Worker con el dominio del
-  request).
-- Activar **Cloudflare Web Analytics** (gratis y sin cookies) y agregar su script en `index.html`.
-
-### 🟡 Imagen para compartir el inicio
-
-`index.html` no tiene `og:image`, así que el link a la página principal se comparte sin imagen. Hay que
-sumar una foto real (JPG o PNG de 1200 × 630) en `public/` y referenciarla con URL absoluta. Las
-páginas de cada obra ya usan la foto de la obra.
+- Rama: `main`
+- Comando de build: `npm run build`
+- Comando de deploy: `npx wrangler deploy`
 
 ---
 
@@ -100,122 +81,130 @@ páginas de cada obra ya usan la foto de la obra.
 
 ### 🔴 Cargar las obras reales
 
-Las 6 obras de ejemplo (y sus imágenes que dicen "Imagen de ejemplo") son de relleno. Las obras reales
-se cargan desde `/admin` en producción. Conviene pedirle al artista los archivos originales en alta
-calidad: Instagram y el catálogo de WhatsApp no se pueden leer de forma automática.
+Completar las obras y sus medios desde `/admin`.
 
-**No** correr `npm run db:seed -- --remote` en producción salvo para una demo: borra todas las obras,
-pedidos y consultas (por eso pide la confirmación `--si-borrar-todo`).
+- Usar archivos originales de alta calidad.
+- Completar título, descripción, materiales, medidas, año, categoría y precio.
+- Subir fotos y, si corresponde, videos MP4.
+
+No ejecutar `npm run db:seed -- --remote`: borra obras, pedidos y consultas de producción.
 
 ### 🔴 Textos del artista
 
-Los textos de inicio, "Sobre Guti" y "Cómo pedir" están en `src/content/sitio.ts`. Son provisorios,
-escritos para que el sitio se vea completo: hay que reemplazarlos por la bio y las palabras reales del
-artista. Revisar también la frase "acordamos el pago y la entrega o el retiro en Mar del Plata", que
-tiene que coincidir con cómo trabaja él.
+Reemplazar los textos provisorios de inicio y "Sobre Guti" en `src/content/sitio.ts`.
+
+Revisar especialmente la frase sobre el pago, la entrega y el retiro en Mar del Plata.
 
 ### 🔴 Fotos del taller
 
-`public/img/taller-1.svg` y `taller-2.svg` son ilustraciones de relleno que dicen
-"Foto del taller · pendiente". Reemplazarlas por fotos reales (en JPG o WebP, de unos 1200 × 1500 px) y
-actualizar las rutas en `src/pages/Home.tsx` y `src/pages/Sobre.tsx`.
+Reemplazar `public/img/taller-1.svg` y `public/img/taller-2.svg`.
+
+Usar fotos reales en JPG o WebP, de aproximadamente `1200 × 1500 px`, y actualizar las referencias si
+cambian las rutas.
 
 ### 🟡 Link en la bio de Instagram
 
-Último paso del plan: poner la URL del sitio en la bio de `@guti.arteyobjetos`.
+Poner la URL final del sitio en la bio de `@guti.arteyobjetos`.
 
 ---
 
-## 4. Probar a mano
+## 4. Pruebas antes del lanzamiento
 
-### 🟡 Flujo de pedido completo en un celular real
+### 🟡 Pedido completo desde un celular
 
-Se probó todo salvo el último clic de "Enviar pedido" desde el navegador, para no abrir WhatsApp de
-verdad durante las pruebas (el endpoint sí está probado). Falta comprobar en un teléfono que:
+Comprobar desde un teléfono:
 
-- se abre la app de WhatsApp con el mensaje armado y el número correcto;
-- al volver al navegador se ve la pantalla de "¡Listo!" o, al menos, el carrito vacío.
+- La obra se agrega al carrito.
+- Los datos del pedido se guardan.
+- WhatsApp se abre con el número correcto y el mensaje armado.
+- El carrito queda vacío después de enviar.
+- El pedido aparece en `/admin/pedidos`.
 
-En local: `npx vite --host` y abrir la IP de la compu desde el celular, en la misma red Wi-Fi.
+### 🟡 Subida desde el celular del artista
 
-### 🟡 Subir fotos desde el celular del artista
+Probar desde el teléfono que usará Guti:
 
-Probar la carga de una obra desde `/admin` con el teléfono que va a usar Guti, en especial fotos de
-iPhone (HEIC). El navegador las convierte a WebP antes de subirlas. Si alguna falla, se muestra un
-mensaje que sugiere usar JPG. Probar también un video MP4 (máximo 50 MB).
-
-### 🟢 Revisar la restauración del scroll
-
-Al recargar una página a veces queda scrolleada donde estaba otra, porque `<ScrollRestoration />`
-(en `src/components/Layout.tsx`) usa por defecto la misma clave para todas las cargas completas. Si
-molesta, pasarle `getKey={(location) => location.pathname}`.
+- Crear una obra desde `/admin`.
+- Subir una foto HEIC o JPG.
+- Subir un video MP4 de hasta 50 MB.
+- Verificar portada, dimensiones y visualización en la galería.
 
 ---
 
-## 5. Mejoras de producto
+## 5. Compartidos y dominio
 
-### 🟢 Aviso al artista cuando entra un pedido o una consulta
+### 🟡 Imagen para compartir el inicio
 
-Hoy el artista se entera por el mensaje de WhatsApp que manda el cliente. Si el cliente arma el pedido
-pero no aprieta "Enviar" en WhatsApp, el pedido queda solo en `/admin`. Lo mismo pasa con las consultas
-del formulario de contacto, que no avisan por ningún lado. Opción (opcional en el plan): mandar un
-email con un proveedor que tenga plan gratuito.
+`index.html` no tiene `og:image`. Agregar una foto real de `1200 × 630 px` en `public/` y referenciarla
+como URL absoluta.
 
-### 🟢 Foco en el primer campo con error
+### 🟡 Verificar vistas previas
 
-En los formularios de pedido y contacto, al enviar con errores se marcan los campos, pero el foco no
-salta al primero. Mejora la accesibilidad y la experiencia en el celular (el error puede quedar fuera de
-pantalla).
+- Probar una obra en WhatsApp e Instagram.
+- Confirmar que `robots.txt` y `sitemap.xml` usan el dominio real.
+- Activar Cloudflare Web Analytics si se desea medir visitas.
 
 ### 🟢 Dominio propio
 
-Es el único gasto posible (anual). Hasta entonces se usa `*.workers.dev`.
+Hasta comprar un dominio, se usa `*.workers.dev`.
 
-### 🟢 Categorías administrables
-
-Hoy la categoría es texto libre, con sugerencias de las ya usadas. Alcanza mientras sean pocas.
-
-### 🟢 Portada (poster) para los videos
-
-Los videos se muestran sin imagen de portada hasta que se reproducen. Se podría generar un fotograma
-al subirlos.
+Al comprar uno, conectarlo desde Cloudflare Workers con un dominio personalizado; el certificado HTTPS
+se configura automáticamente.
 
 ---
 
-## 6. Técnico
+## 6. Mejoras opcionales
 
-### 🟡 Peso del JavaScript público
+### 🟢 Aviso al artista por email
 
-El bundle principal pesa unos 140 KB gzip (React + React Router + Zod). Es aceptable, pero el sitio
-se abre desde Instagram en el celular. Opciones si hace falta: cargar Zod solo en las páginas con
-formulario, o usar `zod/mini`.
+Hoy las consultas y pedidos quedan visibles en `/admin` y los pedidos se cierran por WhatsApp. Se puede
+agregar notificación por email si se considera necesario.
+
+### 🟢 Foco en el primer error
+
+Mejorar los formularios de pedido y contacto para llevar el foco al primer campo inválido.
+
+### 🟢 Restauración del scroll
+
+Si recargar una página conserva la posición incorrecta, pasar a `<ScrollRestoration />` una clave basada
+en `location.pathname`.
+
+### 🟢 Portada para videos
+
+Generar una imagen de portada al subir un video.
 
 ### 🟢 Archivos huérfanos en R2
 
-Si una subida guarda el archivo en R2 pero después falla el registro en D1, el archivo queda en R2 sin
-referencia. Es raro y casi no ocupa espacio. A futuro: borrar el archivo si falla el insert, o un script
-que compare R2 con la tabla `obra_medios`.
+Agregar limpieza si falla el registro en D1 después de subir un archivo.
 
-### 🟢 Actualizaciones de dependencias pendientes
+### 🟢 Categorías administrables
 
-Se fijaron versiones estables a propósito, porque hay versiones mayores que salieron días antes del
-inicio del proyecto:
+Actualmente las categorías son texto libre con sugerencias de las categorías existentes.
 
-- **Hono 5** (salió el 7/12/2026): se usa Hono 4.
-- **@cloudflare/vite-plugin 2** (salió el 8/12/2026): ya no lee `wrangler.jsonc` y pide un
-  `cloudflare.config.ts` nuevo (`npx cf migrate --bundler vite`). Se usa la 1.72.
-- **React Router 8** y **TypeScript 7**: se usan React Router 7 y TypeScript 6 (typescript-eslint
-  todavía no soporta TypeScript 7).
+---
 
-Migrar cuando estén asentadas, de a una y con el CI en verde.
+## 7. Mantenimiento
 
-### 🟢 Vulnerabilidades reportadas por `npm audit`
+### 🟡 Peso del JavaScript público
 
-Son todas de herramientas de desarrollo (`drizzle-kit`, `wrangler`, `miniflare`), no de lo que se
-despliega. Revisar de vez en cuando con `npm audit` y actualizar cuando salgan versiones corregidas.
-No correr `npm audit fix --force`: puede instalar versiones mayores incompatibles.
+El bundle público ocupa aproximadamente 140 KB gzip. Medir nuevamente solo si afecta la experiencia
+desde Instagram en celulares.
+
+### 🟢 Actualizaciones de dependencias
+
+Migrar las dependencias solo cuando estén asentadas y con CI verde:
+
+- Hono 5
+- @cloudflare/vite-plugin 2
+- React Router 8
+- TypeScript 7
+
+### 🟢 Vulnerabilidades de herramientas de desarrollo
+
+Revisar `npm audit` periódicamente y actualizar solo cuando existan versiones compatibles. No usar
+`npm audit fix --force`.
 
 ### 🟢 Backups
 
-Correr `npm run db:backup` una vez por mes y guardar el archivo en un lugar seguro fuera del repo
-(tiene datos de clientes). D1 además guarda 7 días de historial (Time Travel).
+Correr `npm run db:backup` una vez por mes y guardar el archivo fuera del repositorio. D1 también
+conserva historial para restauración por 7 días.
