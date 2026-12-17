@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from "react";
+import { useCallback, useState, type FormEvent } from "react";
 import { Link } from "react-router";
 import { formatPrecio } from "@shared/formato";
 import { erroresPorCampo, pedidoInputSchema } from "@shared/schemas";
@@ -6,11 +6,13 @@ import type { PedidoCreado } from "@shared/tipos";
 import { Campo, Honeypot } from "../components/Campo";
 import { MensajeError, Vacio } from "../components/Estados";
 import { IconoCerrar, IconoWhatsapp } from "../components/Iconos";
+import { Turnstile } from "../components/Turnstile";
 import { useCarrito } from "../hooks/useCarrito";
 import { useSeo } from "../hooks/useSeo";
 import { api, ApiError } from "../lib/api";
+import { useConfig } from "../hooks/useConfig";
 
-const VACIO = { nombre: "", telefono: "", email: "", mensaje: "", website: "" };
+const VACIO = { nombre: "", telefono: "", email: "", mensaje: "", website: "", turnstileToken: "" };
 
 function Exito({ pedido }: { pedido: PedidoCreado }) {
   return (
@@ -34,12 +36,16 @@ function Exito({ pedido }: { pedido: PedidoCreado }) {
 
 export default function Pedido() {
   useSeo("Tu pedido", null, true);
+  const config = useConfig();
   const carrito = useCarrito();
   const [datos, setDatos] = useState(VACIO);
   const [errores, setErrores] = useState<Record<string, string>>({});
   const [errorGeneral, setErrorGeneral] = useState<string | null>(null);
   const [enviando, setEnviando] = useState(false);
   const [creado, setCreado] = useState<PedidoCreado | null>(null);
+  const cambiarTurnstile = useCallback((token: string) => {
+    setDatos((d) => ({ ...d, turnstileToken: token }));
+  }, []);
 
   if (creado) {
     return (
@@ -223,6 +229,7 @@ export default function Pedido() {
                 error={errores.mensaje}
               />
               <Honeypot valor={datos.website} onChange={cambiar("website")} />
+              <Turnstile siteKey={config?.turnstileSiteKey ?? ""} onToken={cambiarTurnstile} />
               {errores.obraIds && <p className="campo-error">{errores.obraIds}</p>}
               <button type="submit" className="boton-whatsapp w-full" disabled={enviando}>
                 <IconoWhatsapp className="size-5" />

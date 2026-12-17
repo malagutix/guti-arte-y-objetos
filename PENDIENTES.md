@@ -1,7 +1,22 @@
 # Pendientes
 
-Estado al 12 de diciembre de 2026: la primera versión funciona en producción en
-`https://guti-arte-y-objetos.guti-arte-y-objetos.workers.dev`.
+Estado al 14 de diciembre de 2026: la primera versión funciona en producción en
+`https://gutiarteyobjetos.com`, con redirección de `www.gutiarteyobjetos.com` al dominio raíz.
+
+## Configuración de seguridad pendiente en servicios externos
+
+Estas acciones ya tienen el código o el workflow preparado, pero requieren datos configurados
+fuera del repositorio:
+
+1. Crear un widget Turnstile en el dashboard de Cloudflare.
+   - Guardar el site key en `TURNSTILE_SITE_KEY`.
+   - Ejecutar `npx wrangler secret put TURNSTILE_SECRET_KEY`.
+   - Cargar el site key en `wrangler.jsonc` antes de desplegar.
+2. Proteger `/admin` con Cloudflare Access y exigir acceso por correo o passkey.
+3. Activar el WAF administrado de Cloudflare y reglas de rate limiting para `/api/admin/*`,
+   `/api/pedidos` y `/api/consultas`.
+4. Cargar `CLOUDFLARE_API_TOKEN` como secret en GitHub para habilitar el workflow de deploy.
+5. En GitHub, exigir revisión y CI verde antes de fusionar a `main`.
 
 Prioridad: 🔴 bloquea el lanzamiento · 🟡 conviene antes de lanzar · 🟢 mejora para más adelante.
 

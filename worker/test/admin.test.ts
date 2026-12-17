@@ -32,6 +32,11 @@ describe("autenticación", () => {
     const cookie = await iniciarSesion();
     expect((await pedir("/api/admin/me", { headers: { Cookie: cookie } })).status).toBe(200);
   });
+
+  it("limita las sesiones administrativas a ocho horas", async () => {
+    const res = await pedir("/api/admin/login", json("POST", { password: PASSWORD_TEST }));
+    expect(res.headers.get("Set-Cookie")).toMatch(/Max-Age=28800/);
+  });
 });
 
 describe("admin de obras", () => {
@@ -64,7 +69,8 @@ describe("admin de obras", () => {
 
     // Subida de un archivo.
     const form = new FormData();
-    form.append("archivo", new File(["imagen"], "foto.webp", { type: "image/webp" }));
+    const webpValido = new Uint8Array([82, 73, 70, 70, 16, 0, 0, 0, 87, 69, 66, 80, 32, 0, 0, 0]);
+    form.append("archivo", new File([webpValido], "foto.webp", { type: "image/webp" }));
     form.append("ancho", "1600");
     form.append("alto", "1200");
     const subida = await pedir(`/api/admin/obras/${obra.id}/medios`, {
@@ -87,6 +93,16 @@ describe("admin de obras", () => {
       headers: { Cookie: cookie, Origin: BASE },
     });
     expect(rechazo.status).toBe(415);
+
+    // Un archivo declarado como imagen pero sin firma real también se rechaza.
+    const falso = new FormData();
+    falso.append("archivo", new File(["texto"], "falsa.jpg", { type: "image/jpeg" }));
+    const falsoRes = await pedir(`/api/admin/obras/${obra.id}/medios`, {
+      method: "POST",
+      body: falso,
+      headers: { Cookie: cookie, Origin: BASE },
+    });
+    expect(falsoRes.status).toBe(415);
 
     // Borrar la obra borra también sus archivos en R2.
     const borrado = await pedir(`/api/admin/obras/${obra.id}`, {

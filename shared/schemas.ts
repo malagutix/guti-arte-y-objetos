@@ -49,6 +49,7 @@ export const pedidoInputSchema = z.object({
     .max(MAX_OBRAS_POR_PEDIDO, `Podés pedir hasta ${MAX_OBRAS_POR_PEDIDO} obras por vez.`)
     .transform((ids) => [...new Set(ids)]),
   website: honeypot,
+  turnstileToken: z.string().trim().min(1).max(2048).optional().nullable(),
 });
 export type PedidoInput = z.input<typeof pedidoInputSchema>;
 
@@ -57,6 +58,7 @@ export const consultaInputSchema = z.object({
   contacto: texto(6, 120, "un teléfono o email", "El contacto"),
   mensaje: texto(5, 2000, "el mensaje", "El mensaje"),
   website: honeypot,
+  turnstileToken: z.string().trim().min(1).max(2048).optional().nullable(),
 });
 export type ConsultaInput = z.input<typeof consultaInputSchema>;
 

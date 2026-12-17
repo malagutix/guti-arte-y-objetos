@@ -18,13 +18,23 @@ function setMeta(selector: string, atributo: string, valor: string) {
 /** Título y descripción de cada página (pestaña del navegador y buscadores). */
 export function useSeo(titulo?: string | null, descripcion?: string | null, noIndexar = false) {
   useEffect(() => {
+    const origen = "https://gutiarteyobjetos.com";
+    const url = new URL(window.location.pathname + window.location.search, origen).toString();
     const tituloCompleto = titulo
       ? `${titulo} · ${SITIO}`
       : `${SITIO} — Arte con materiales reciclados`;
+    let canonical = document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+    if (!canonical) {
+      canonical = document.createElement("link");
+      canonical.rel = "canonical";
+      document.head.appendChild(canonical);
+    }
+    canonical.href = url;
     document.title = tituloCompleto;
     setMeta('meta[name="description"]', "content", descripcion || DESCRIPCION_BASE);
     setMeta('meta[property="og:title"]', "content", tituloCompleto);
     setMeta('meta[property="og:description"]', "content", descripcion || DESCRIPCION_BASE);
+    setMeta('meta[property="og:url"]', "content", url);
     setMeta('meta[name="robots"]', "content", noIndexar ? "noindex, nofollow" : "index, follow");
   }, [titulo, descripcion, noIndexar]);
 }

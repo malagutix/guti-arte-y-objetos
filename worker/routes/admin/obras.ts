@@ -23,6 +23,38 @@ const EXTENSION: Record<string, string> = {
   "video/mp4": "mp4",
 };
 
+function tieneFirmaPermitida(bytes: Uint8Array, tipo: string): boolean {
+  if (tipo === "image/jpeg") {
+    return bytes.length >= 3 && bytes[0] === 0xff && bytes[1] === 0xd8 && bytes[2] === 0xff;
+  }
+  if (tipo === "image/png") {
+    return (
+      bytes.length >= 8 &&
+      bytes[0] === 0x89 &&
+      bytes[1] === 0x50 &&
+      bytes[2] === 0x4e &&
+      bytes[3] === 0x47 &&
+      bytes[4] === 0x0d &&
+      bytes[5] === 0x0a &&
+      bytes[6] === 0x1a &&
+      bytes[7] === 0x0a
+    );
+  }
+  if (tipo === "image/webp") {
+    return (
+      bytes.length >= 12 &&
+      String.fromCharCode(...bytes.slice(0, 4)) === "RIFF" &&
+      String.fromCharCode(...bytes.slice(8, 12)) === "WEBP"
+    );
+  }
+  if (tipo === "video/mp4") {
+    if (bytes.length < 12) return false;
+    const inicio = String.fromCharCode(...bytes.slice(4, 8));
+    return inicio === "ftyp";
+  }
+  return false;
+}
+
 /** Devuelve un slug libre: si "lampara" existe, prueba "lampara-2", "lampara-3"... */
 async function slugLibre(db: DB, base: string, excluirId?: number): Promise<string> {
   const raiz = base || "obra";
@@ -147,6 +179,11 @@ export const adminObrasRoutes = new Hono<AppEnv>()
       });
     }
 
+    const firma = new Uint8Array(await archivo.slice(0, 32).arrayBuffer());
+    if (!tieneFirmaPermitida(firma, archivo.type)) {
+      throw new ErrorApi(415, { error: "El contenido no coincide con una imagen o video válido." });
+    }
+
     // La miniatura la genera el navegador del admin (ver src/lib/imagenes.ts).
     const mini = form.get("mini");
     const tieneMini =
@@ -154,6 +191,15 @@ export const adminObrasRoutes = new Hono<AppEnv>()
       mini instanceof File &&
       (TIPOS_IMAGEN_PERMITIDOS as readonly string[]).includes(mini.type) &&
       mini.size <= MAX_BYTES_MINI;
+    if (mini instanceof File && mini.size > 0) {
+      const miniFirma = new Uint8Array(await mini.slice(0, 32).arrayBuffer());
+      if (
+        !tieneFirmaPermitida(miniFirma, mini.type) ||
+        !(TIPOS_IMAGEN_PERMITIDOS as readonly string[]).includes(mini.type)
+      ) {
+        throw new ErrorApi(415, { error: "La miniatura no contiene una imagen válida." });
+      }
+    }
 
     // Nunca se usa el nombre del archivo del usuario: la clave lleva un UUID.
     const uuid = crypto.randomUUID();

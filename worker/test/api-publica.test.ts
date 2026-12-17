@@ -6,6 +6,13 @@ import { cargarObras, json, pedir } from "./helpers";
 beforeEach(cargarObras);
 
 describe("GET /api/obras", () => {
+  it("incluye cabeceras de seguridad", async () => {
+    const res = await pedir("/api/obras");
+    expect(res.headers.get("Content-Security-Policy")).toContain("frame-ancestors 'none'");
+    expect(res.headers.get("X-Content-Type-Options")).toBe("nosniff");
+    expect(res.headers.get("X-Frame-Options")).toBe("DENY");
+  });
+
   it("lista las obras visibles, sin las ocultas, con su primera imagen", async () => {
     const res = await pedir("/api/obras");
     expect(res.status).toBe(200);
