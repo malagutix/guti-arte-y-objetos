@@ -37,8 +37,11 @@ export async function cargarObras() {
         (5, 'secreta', 'Secreta', 10000, 'oculta', 1, 5, NULL)`,
     ),
     env.DB.prepare(
-      `INSERT INTO obra_medios (obra_id, r2_key, tipo, orden) VALUES
-        (1, 'seed/b.webp', 'imagen', 1), (1, 'seed/a.webp', 'imagen', 0), (1, 'seed/v.mp4', 'video', 2)`,
+      `INSERT INTO obra_medios (obra_id, r2_key, r2_key_mini, tipo, orden) VALUES
+        (1, 'seed/b.webp', NULL, 'imagen', 1),
+        (1, 'seed/a.webp', NULL, 'imagen', 0),
+        (1, 'seed/v.mp4', NULL, 'video', 2),
+        (4, 'seed/reloj.mp4', 'seed/reloj-portada.webp', 'video', 0)`,
     ),
   ]);
 }

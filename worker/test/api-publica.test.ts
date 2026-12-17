@@ -20,6 +20,8 @@ describe("GET /api/obras", () => {
     expect(obras.map((o) => o.slug)).toEqual(["lampara", "pez", "ciudad", "reloj"]);
     expect(obras[0].imagen?.url).toBe("/media/seed/a.webp");
     expect(obras[1].imagen).toBeNull();
+    expect(obras[3].imagen?.url).toBe("/media/seed/reloj-portada.webp");
+    expect(obras[3].imagen?.tipo).toBe("imagen");
   });
 
   it("filtra por estado, destacada y categoría", async () => {
@@ -48,6 +50,10 @@ describe("GET /api/obras/:slug", () => {
       "/media/seed/b.webp",
       "/media/seed/v.mp4",
     ]);
+
+    const reloj = (await (await pedir("/api/obras/reloj")).json()) as Obra;
+    expect(reloj.imagen?.url).toBe("/media/seed/reloj-portada.webp");
+    expect(reloj.imagen?.tipo).toBe("imagen");
   });
 
   it("no muestra las obras ocultas", async () => {

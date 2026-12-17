@@ -184,10 +184,10 @@ export const adminObrasRoutes = new Hono<AppEnv>()
       throw new ErrorApi(415, { error: "El contenido no coincide con una imagen o video válido." });
     }
 
-    // La miniatura la genera el navegador del admin (ver src/lib/imagenes.ts).
+    // La miniatura la genera el navegador del admin (ver src/lib/imagenes.ts y videos.ts).
     const mini = form.get("mini");
     const tieneMini =
-      esImagen &&
+      (esImagen || esVideo) &&
       mini instanceof File &&
       (TIPOS_IMAGEN_PERMITIDOS as readonly string[]).includes(mini.type) &&
       mini.size <= MAX_BYTES_MINI;
@@ -199,6 +199,11 @@ export const adminObrasRoutes = new Hono<AppEnv>()
       ) {
         throw new ErrorApi(415, { error: "La miniatura no contiene una imagen válida." });
       }
+    }
+    if (esVideo && !tieneMini) {
+      throw new ErrorApi(400, {
+        error: "No se pudo crear la vista previa del video. Probá subirlo de nuevo.",
+      });
     }
 
     // Nunca se usa el nombre del archivo del usuario: la clave lleva un UUID.

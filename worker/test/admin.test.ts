@@ -84,6 +84,35 @@ describe("admin de obras", () => {
     const clave = medio.url.replace("/media/", "");
     expect(await env.MEDIA.head(clave)).not.toBeNull();
 
+    // Los videos guardan una portada del primer frame.
+    const video = new FormData();
+    const mp4Valido = new Uint8Array([0, 0, 0, 24, 102, 116, 121, 112, 0, 0, 0, 0]);
+    video.append("archivo", new File([mp4Valido], "video.mp4", { type: "video/mp4" }));
+    video.append("mini", new File([webpValido], "portada.webp", { type: "image/webp" }));
+    const videoSubido = await pedir(`/api/admin/obras/${obra.id}/medios`, {
+      method: "POST",
+      body: video,
+      headers: { Cookie: cookie, Origin: BASE },
+    });
+    expect(videoSubido.status).toBe(201);
+    const medioVideo = (await videoSubido.json()) as Medio;
+    expect(medioVideo.tipo).toBe("video");
+    expect(medioVideo.urlMini).toMatch(
+      new RegExp(`^/media/obras/${obra.id}/[0-9a-f-]{36}-mini\\.webp$`),
+    );
+    const clavePortada = medioVideo.urlMini!.replace("/media/", "");
+    expect(await env.MEDIA.head(clavePortada)).not.toBeNull();
+
+    // Un video sin portada no se guarda.
+    const sinPortada = new FormData();
+    sinPortada.append("archivo", new File([mp4Valido], "video.mp4", { type: "video/mp4" }));
+    const rechazoVideo = await pedir(`/api/admin/obras/${obra.id}/medios`, {
+      method: "POST",
+      body: sinPortada,
+      headers: { Cookie: cookie, Origin: BASE },
+    });
+    expect(rechazoVideo.status).toBe(400);
+
     // Tipos no permitidos.
     const svg = new FormData();
     svg.append("archivo", new File(["<svg/>"], "x.svg", { type: "image/svg+xml" }));

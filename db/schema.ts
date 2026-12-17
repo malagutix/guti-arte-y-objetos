@@ -39,7 +39,7 @@ export const obraMedios = sqliteTable(
       .notNull()
       .references(() => obras.id, { onDelete: "cascade" }),
     r2Key: text("r2_key").notNull(),
-    // Versión chica (miniatura) para grillas. Null en videos.
+    // Versión chica para grillas. En videos es la portada del primer frame.
     r2KeyMini: text("r2_key_mini"),
     tipo: text("tipo", { enum: TIPOS_MEDIO }).notNull(),
     alt: text("alt"),
