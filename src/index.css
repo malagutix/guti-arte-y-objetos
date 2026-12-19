@@ -1,22 +1,23 @@
 @import "tailwindcss";
 
-/* Paleta tomada de los materiales de las obras: papel, cartón, óxido, vidrio de botella y latón. */
+/* Paleta marina tomada de las obras: vidrio azul y turquesa, madera de deriva, hierro oxidado. */
 @theme {
   --font-display: "Bricolage Grotesque Variable", ui-sans-serif, system-ui, sans-serif;
   --font-sans: "Figtree Variable", ui-sans-serif, system-ui, sans-serif;
   --font-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
 
-  --color-papel: #f4efe6;
-  --color-papel-oscuro: #e9e1d2;
-  --color-carton: #c8a878;
-  --color-carton-oscuro: #8b6a45;
-  --color-cinta: #efe4c6;
-  --color-tinta: #1d1a16;
-  --color-tinta-suave: #4d463c;
-  --color-oxido: #b4532a;
-  --color-oxido-oscuro: #8f3f1f;
-  --color-vidrio: #2e5a4c;
-  --color-vidrio-oscuro: #22443a;
+  --color-papel: #f6f3ec; /* espuma / arena clara: fondo */
+  --color-papel-oscuro: #e3ebe8; /* vidrio de mar pálido: secciones alternas */
+  --color-carton: #c2ab8a; /* madera de deriva */
+  --color-carton-oscuro: #7d6548;
+  --color-cinta: #ede5d0; /* cinta de papel */
+  --color-tinta: #0f2a33; /* mar profundo: texto */
+  --color-tinta-suave: #46595f;
+  --color-oxido: #c24e2c; /* coral / hierro oxidado: acento y botón principal */
+  --color-oxido-oscuro: #983a1e;
+  --color-vidrio: #14506e; /* azul del vidrio fundido */
+  --color-vidrio-oscuro: #0c3a52;
+  --color-turquesa: #4fbccb; /* vidrio turquesa: detalles sobre azul */
   --color-laton: #b8923a;
   --color-whatsapp: #1f7a4d;
 
@@ -43,7 +44,7 @@
     z-index: 60;
     opacity: 0.35;
     mix-blend-mode: multiply;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.45 0 0 0 0 0.38 0 0 0 0 0.28 0 0 0 0.16 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.28 0 0 0 0 0.36 0 0 0 0 0.40 0 0 0 0.16 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   }
 
   h1,
@@ -62,7 +63,7 @@
   }
 
   ::selection {
-    @apply bg-laton/40;
+    @apply bg-turquesa/35;
   }
 
   @media (prefers-reduced-motion: reduce) {
