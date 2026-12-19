@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link, NavLink, Outlet, ScrollRestoration, useLocation } from "react-router";
-import { CATEGORIAS_OBRA, ETIQUETA_CATEGORIA_OBRA } from "@shared/constantes";
+import { CATEGORIAS_OBRA } from "@shared/constantes";
 import { urlWhatsapp } from "@shared/whatsapp";
 import { sitio } from "../content/sitio";
 import { useCarrito } from "../hooks/useCarrito";
@@ -14,8 +14,11 @@ import {
   IconoWhatsapp,
 } from "./Iconos";
 
+// Las secciones de la tienda (/piezas-unicas...) se eligen dentro de Obras, no en el menú.
+const RUTAS_SECCIONES: readonly string[] = CATEGORIAS_OBRA.map((c) => `/${c}`);
+
 const NAV = [
-  ...CATEGORIAS_OBRA.map((c) => ({ a: `/${c}`, texto: ETIQUETA_CATEGORIA_OBRA[c] })),
+  { a: "/obras", texto: "Obras" },
   { a: "/sobre", texto: "Sobre Guti" },
   { a: "/contacto", texto: "Contacto" },
 ];
@@ -74,8 +77,13 @@ function Header() {
     return () => document.removeEventListener("keydown", alTeclear);
   }, [abierto]);
 
-  const claseNav = ({ isActive }: { isActive: boolean }) =>
-    `relative py-2 font-semibold transition-colors hover:text-oxido-oscuro ${isActive ? "text-oxido-oscuro" : ""}`;
+  // "Obras" queda marcado también dentro de una sección.
+  const activo = (a: string, isActive: boolean) =>
+    isActive || (a === "/obras" && RUTAS_SECCIONES.includes(pathname));
+  const claseNav =
+    (a: string) =>
+    ({ isActive }: { isActive: boolean }) =>
+      `relative py-2 font-semibold transition-colors hover:text-oxido-oscuro ${activo(a, isActive) ? "text-oxido-oscuro" : ""}`;
 
   return (
     <header className="sticky top-0 z-40 border-b border-tinta/10 bg-papel/90 backdrop-blur-md">
@@ -83,7 +91,7 @@ function Header() {
         <Logo />
         <nav aria-label="Principal" className="hidden items-center gap-8 md:flex">
           {NAV.map((n) => (
-            <NavLink key={n.a} to={n.a} className={claseNav}>
+            <NavLink key={n.a} to={n.a} className={claseNav(n.a)}>
               {n.texto}
             </NavLink>
           ))}
@@ -114,7 +122,7 @@ function Header() {
                 <NavLink
                   to={n.a}
                   className={({ isActive }) =>
-                    `block py-3 font-display text-2xl font-bold ${isActive ? "text-oxido-oscuro" : ""}`
+                    `block py-3 font-display text-2xl font-bold ${activo(n.a, isActive) ? "text-oxido-oscuro" : ""}`
                   }
                 >
                   {n.texto}
