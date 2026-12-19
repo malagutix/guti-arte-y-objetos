@@ -28,8 +28,8 @@
 | ------------------------------ | --------------------------------------------------------------------------- |
 | Nombre / marca                 | Guti · Arte y Objetos                                                       |
 | Instagram                      | https://www.instagram.com/guti.arteyobjetos/ (usuario `@guti.arteyobjetos`) |
-| WhatsApp (número para pedidos) | `+5492236639655` → `https://wa.me/5492236639655`                           |
-| Catálogo de WhatsApp           | `https://wa.me/c/5492236639655`                                             |
+| WhatsApp (número para pedidos) | `5492236031432` → `https://wa.me/5492236031432`                             |
+| Catálogo de WhatsApp           | `https://wa.me/c/5492236031432`                                             |
 
 > **Contenido real pendiente:** Instagram y el catálogo de WhatsApp no se pueden leer de forma automática.
 > Las fotos, videos, textos de las obras y la bio del artista hay que cargarlos a mano
@@ -208,7 +208,7 @@ Total: ${total}
 {mensaje opcional}
 ```
 
-URL: `https://wa.me/5492236639655?text={mensaje codificado}`. El número va en una variable de entorno (`WHATSAPP_NUMBER`), no fijo en el código.
+URL: `https://wa.me/5492236031432?text={mensaje codificado}`. El número va en una variable de entorno (`WHATSAPP_NUMBER`), no fijo en el código.
 
 ### Admin (requiere sesión)
 
@@ -282,7 +282,7 @@ URL: `https://wa.me/5492236639655?text={mensaje codificado}`. El número va en u
 
 - `DB` → D1 `guti-db`
 - `MEDIA` → R2 `guti-media`
-- vars: `WHATSAPP_NUMBER=5492236639655`, `INSTAGRAM_URL`, `CATALOGO_URL`
+- vars: `WHATSAPP_NUMBER=5492236031432`, `INSTAGRAM_URL`, `CATALOGO_URL`
 - secrets: `ADMIN_PASSWORD_HASH`, `SESSION_SECRET`
 
 ---

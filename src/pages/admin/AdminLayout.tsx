@@ -7,7 +7,6 @@ import { api, ApiError } from "../../lib/api";
 const NAV = [
   { a: "/admin/pedidos", texto: "Pedidos" },
   { a: "/admin/obras", texto: "Obras" },
-  { a: "/admin/consultas", texto: "Consultas" },
 ];
 
 export default function AdminLayout() {
@@ -54,11 +53,14 @@ export default function AdminLayout() {
     <div className="min-h-dvh">
       <header className="sticky top-0 z-40 bg-tinta text-papel">
         <div className="contenedor flex min-h-14 flex-wrap items-center justify-between gap-x-6 gap-y-1 py-2">
-          <Link to="/admin" className="font-display text-xl font-extrabold">
-            Guti<span className="text-oxido">.</span>{" "}
-            <span className="font-mono text-xs font-normal tracking-widest text-papel/60 uppercase">
-              admin
-            </span>
+          <Link to="/admin" aria-label="Panel de administración de Guti">
+            <img
+              src="/logo-guti.png"
+              alt=""
+              width="298"
+              height="291"
+              className="h-10 w-auto"
+            />
           </Link>
           <nav
             aria-label="Panel"

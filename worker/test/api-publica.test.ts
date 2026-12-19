@@ -93,7 +93,7 @@ describe("POST /api/pedidos", () => {
     const res = await pedir("/api/pedidos", json("POST", datos));
     expect(res.status).toBe(201);
     const { id, whatsappUrl } = (await res.json()) as PedidoCreado;
-    expect(whatsappUrl).toMatch(/^https:\/\/wa\.me\/5492236639655\?text=/);
+    expect(whatsappUrl).toMatch(/^https:\/\/wa\.me\/5492236031432\?text=/);
     const texto = decodeURIComponent(whatsappUrl.split("text=")[1]);
     expect(texto).toContain("Quiero consultar por un pedido web:");
     expect(texto).not.toContain(`#${id}`);

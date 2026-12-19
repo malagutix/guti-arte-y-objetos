@@ -40,8 +40,8 @@ describe("mensaje de WhatsApp", () => {
   });
 
   it("codifica el texto en la URL de wa.me", () => {
-    expect(urlWhatsapp("549 223 663-9655", "Hola #1 & chau")).toBe(
-      "https://wa.me/5492236639655?text=Hola%20%231%20%26%20chau",
+    expect(urlWhatsapp("549 223 603-1432", "Hola #1 & chau")).toBe(
+      "https://wa.me/5492236031432?text=Hola%20%231%20%26%20chau",
     );
   });
 

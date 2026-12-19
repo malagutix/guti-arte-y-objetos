@@ -32,9 +32,9 @@
   "r2_buckets": [{ "binding": "MEDIA", "bucket_name": "guti-media" }],
 
   "vars": {
-    "WHATSAPP_NUMBER": "5492236639655",
+    "WHATSAPP_NUMBER": "5492236031432",
     "INSTAGRAM_URL": "https://www.instagram.com/guti.arteyobjetos/",
-    "CATALOGO_URL": "https://wa.me/c/5492236639655",
+    "CATALOGO_URL": "https://wa.me/c/5492236031432",
     "PUBLIC_ORIGIN": "https://gutiarteyobjetos.com",
     "TURNSTILE_SITE_KEY": "0x4AAAAAAGvxU8lInGGyyjqD",
   },
