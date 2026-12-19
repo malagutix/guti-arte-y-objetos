@@ -61,7 +61,7 @@ function TarjetaPedido({ pedido, onCambio }: { pedido: Pedido; onCambio: (p: Ped
           <a
             href={urlWhatsapp(
               whatsapp,
-              `Hola ${pedido.nombre}! Te escribo por tu pedido #${pedido.id}.`,
+              `¡Hola ${pedido.nombre}! Te escribo por el pedido que hiciste en la web.`,
             )}
             target="_blank"
             rel="noopener noreferrer"

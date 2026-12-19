@@ -3,7 +3,6 @@ import { formatPrecio } from "@shared/formato";
 export { urlWhatsapp } from "@shared/whatsapp";
 
 export interface DatosMensajePedido {
-  id: number;
   nombre: string;
   items: { titulo: string; precio: number | null }[];
   total: number | null;
@@ -12,7 +11,7 @@ export interface DatosMensajePedido {
 
 /** Arma el texto del pedido que el cliente le manda a Guti por WhatsApp. */
 export function mensajePedido(datos: DatosMensajePedido): string {
-  const lineas = [`Hola Guti! Soy ${datos.nombre}. Hice el pedido #${datos.id} desde la web:`];
+  const lineas = [`¡Hola Guti! Soy ${datos.nombre}. Quiero consultar por un pedido web:`];
   for (const item of datos.items) {
     lineas.push(`• ${item.titulo} — ${formatPrecio(item.precio)}`);
   }

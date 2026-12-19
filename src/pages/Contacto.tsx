@@ -51,7 +51,7 @@ export default function Contacto() {
   const canales = config
     ? [
         {
-          href: urlWhatsapp(config.whatsappNumber, "Hola Guti! Quería hacerte una consulta."),
+          href: urlWhatsapp(config.whatsappNumber, "¡Hola Guti! Quería hacerte una consulta."),
           titulo: "WhatsApp",
           texto: "La forma más rápida de hablar.",
           Icono: IconoWhatsapp,

@@ -17,7 +17,7 @@ const VACIO = { nombre: "", telefono: "", email: "", mensaje: "", website: "", t
 function Exito({ pedido }: { pedido: PedidoCreado }) {
   return (
     <div className="mx-auto max-w-xl py-10 text-center" role="status">
-      <p className="sello border-vidrio text-vidrio">Pedido #{pedido.id}</p>
+      <p className="sello border-vidrio text-vidrio">Pedido registrado</p>
       <h1 className="mt-8 text-4xl font-extrabold sm:text-5xl">¡Listo! Ahora mandá el mensaje</h1>
       <p className="mt-4 text-lg text-tinta-suave">
         Tu pedido quedó registrado. Abrimos WhatsApp con el mensaje armado: solo falta tocar

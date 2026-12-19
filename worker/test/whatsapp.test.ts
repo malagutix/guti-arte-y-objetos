@@ -6,7 +6,6 @@ import { mensajePedido, urlWhatsapp } from "../lib/whatsapp";
 describe("mensaje de WhatsApp", () => {
   it("arma el mensaje del pedido con precios y total", () => {
     const texto = mensajePedido({
-      id: 7,
       nombre: "Ana",
       items: [
         { titulo: "Lámpara", precio: 45000 },
@@ -17,7 +16,7 @@ describe("mensaje de WhatsApp", () => {
     });
     expect(texto).toBe(
       [
-        "Hola Guti! Soy Ana. Hice el pedido #7 desde la web:",
+        "¡Hola Guti! Soy Ana. Quiero consultar por un pedido web:",
         "• Lámpara — $ 45.000",
         "• Pez — $ 28.000",
         "Total: $ 73.000",
@@ -29,7 +28,6 @@ describe("mensaje de WhatsApp", () => {
 
   it("aclara cuando hay obras con precio a consultar", () => {
     const texto = mensajePedido({
-      id: 1,
       nombre: "Ana",
       items: [
         { titulo: "Lámpara", precio: 45000 },

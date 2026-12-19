@@ -6,7 +6,7 @@ export function urlWhatsapp(numero: string, texto?: string): string {
 
 /** Mensaje para consultar directamente por una obra. */
 export function mensajeConsultaObra(titulo: string, url: string): string {
-  return `Hola Guti! Quería consultarte por la obra "${titulo}": ${url}`;
+  return `¡Hola Guti! Quería consultarte por la obra "${titulo}": ${url}`;
 }
 
 /**

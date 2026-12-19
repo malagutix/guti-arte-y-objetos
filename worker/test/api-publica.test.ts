@@ -95,7 +95,8 @@ describe("POST /api/pedidos", () => {
     const { id, whatsappUrl } = (await res.json()) as PedidoCreado;
     expect(whatsappUrl).toMatch(/^https:\/\/wa\.me\/5492236031432\?text=/);
     const texto = decodeURIComponent(whatsappUrl.split("text=")[1]);
-    expect(texto).toContain(`Hice el pedido #${id}`);
+    expect(texto).toContain("Quiero consultar por un pedido web:");
+    expect(texto).not.toContain(`#${id}`);
     expect(texto).toContain("• Lámpara — $ 45.000");
 
     const pedido = await env.DB.prepare("SELECT * FROM pedidos WHERE id = ?").bind(id).first();

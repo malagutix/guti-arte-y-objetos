@@ -125,7 +125,7 @@ export default function Home() {
               <a
                 href={urlWhatsapp(
                   config.whatsappNumber,
-                  "Hola Guti! Vi tu web y quería consultarte.",
+                  "¡Hola Guti! Vi tu web y quería consultarte.",
                 )}
                 target="_blank"
                 rel="noopener noreferrer"

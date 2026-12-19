@@ -51,7 +51,7 @@ export const pedidosRoutes = new Hono<AppEnv>().post("/", async (c) => {
   const [resultadoPedido] = await c.env.DB.batch<{ id: number }>([stmtPedido, ...stmtItems]);
   const id = resultadoPedido.results[0].id;
 
-  const texto = mensajePedido({ id, nombre: datos.nombre, items, total, mensaje: datos.mensaje });
+  const texto = mensajePedido({ nombre: datos.nombre, items, total, mensaje: datos.mensaje });
   const respuesta: PedidoCreado = { id, whatsappUrl: urlWhatsapp(c.env.WHATSAPP_NUMBER, texto) };
   return c.json(respuesta, 201);
 });
