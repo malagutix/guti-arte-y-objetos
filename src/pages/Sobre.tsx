@@ -23,10 +23,10 @@ export default function Sobre() {
         </div>
         <div className="relative mx-auto w-full max-w-md">
           <img
-            src="/img/taller-2.svg"
-            alt="Materiales recuperados en el taller"
-            width={1200}
-            height={1500}
+            src="/img/taller-pared.webp"
+            alt="Estantes del taller con frascos, pinturas, botellas de vidrio azul y un faro pintado"
+            width={720}
+            height={900}
             className="aspect-[4/5] w-full rotate-[2deg] bg-white object-cover p-3 pb-10 shadow-[0_10px_30px_-10px_rgba(29,26,22,0.45)]"
           />
           <span className="tira -top-3 right-10 rotate-[6deg]" />
@@ -53,10 +53,10 @@ export default function Sobre() {
       <section className="contenedor mt-20">
         <div className="grid gap-6 sm:grid-cols-2">
           <img
-            src="/img/taller-1.svg"
-            alt="Mesa de trabajo del taller"
+            src="/img/taller-mesa.webp"
+            alt="Mesa de trabajo del taller, con cajones, maderas recuperadas y ventanales al jardín"
             width={1200}
-            height={1500}
+            height={900}
             loading="lazy"
             className="aspect-[4/3] w-full rounded-lg object-cover"
           />

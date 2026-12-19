@@ -110,13 +110,6 @@ Reemplazar los textos provisorios de inicio y "Sobre Guti" en `src/content/sitio
 
 Revisar especialmente la frase sobre el pago, la entrega y el retiro en Mar del Plata.
 
-### 🔴 Fotos del taller
-
-Reemplazar `public/img/taller-1.svg` y `public/img/taller-2.svg`.
-
-Usar fotos reales en JPG o WebP, de aproximadamente `1200 × 1500 px`, y actualizar las referencias si
-cambian las rutas.
-
 ### 🟡 Link en la bio de Instagram
 
 Poner la URL final del sitio en la bio de `@guti.arteyobjetos`.

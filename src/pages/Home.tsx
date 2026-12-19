@@ -192,10 +192,10 @@ export default function Home() {
       <section className="contenedor grid items-center gap-10 py-20 md:grid-cols-2">
         <div className="relative mx-auto w-full max-w-sm">
           <img
-            src="/img/taller-1.svg"
-            alt="El taller de Guti"
-            width={1200}
-            height={1500}
+            src="/img/taller-general.webp"
+            alt="El taller de Guti: mesas de trabajo y herramientas frente a ventanales al jardín"
+            width={720}
+            height={900}
             loading="lazy"
             className="aspect-[4/5] w-full rotate-[-2deg] bg-white object-cover p-3 pb-10 shadow-[0_10px_30px_-10px_rgba(29,26,22,0.45)]"
           />
