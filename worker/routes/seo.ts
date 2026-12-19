@@ -2,12 +2,18 @@ import { asc, ne } from "drizzle-orm";
 import { Hono } from "hono";
 import type { Context } from "hono";
 import { formatPrecio } from "@shared/formato";
-import { ETIQUETA_ESTADO_OBRA } from "@shared/constantes";
+import { CATEGORIAS_OBRA, ETIQUETA_ESTADO_OBRA } from "@shared/constantes";
 import { obras } from "../../db/schema";
 import type { AppEnv } from "../types";
 import { buscarObraPublica } from "./obras";
 
-const PAGINAS_FIJAS = ["/", "/obras", "/sobre", "/contacto"];
+const PAGINAS_FIJAS = [
+  "/",
+  "/obras",
+  ...CATEGORIAS_OBRA.map((c) => `/${c}`),
+  "/sobre",
+  "/contacto",
+];
 
 function origenPublico(c: Context<AppEnv>): string {
   return c.env.PUBLIC_ORIGIN || "https://gutiarteyobjetos.com";

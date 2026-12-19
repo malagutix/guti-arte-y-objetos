@@ -1,6 +1,13 @@
 import { useState, type FormEvent } from "react";
 import { Link, useLocation, useNavigate, useParams } from "react-router";
-import { ESTADOS_OBRA, ETIQUETA_ESTADO_OBRA, type EstadoObra } from "@shared/constantes";
+import {
+  CATEGORIAS_OBRA,
+  ESTADOS_OBRA,
+  ETIQUETA_CATEGORIA_OBRA,
+  ETIQUETA_ESTADO_OBRA,
+  type CategoriaObra,
+  type EstadoObra,
+} from "@shared/constantes";
 import { erroresPorCampo, obraInputSchema, type ObraInput } from "@shared/schemas";
 import type { Medio, Obra } from "@shared/tipos";
 import { Campo } from "../../components/Campo";
@@ -16,7 +23,7 @@ interface Valores {
   materiales: string;
   medidas: string;
   anio: string;
-  categoria: string;
+  categoria: CategoriaObra;
   precio: string;
   estado: EstadoObra;
   destacada: boolean;
@@ -31,7 +38,7 @@ function valoresIniciales(obra: Obra | null): Valores {
     materiales: obra?.materiales ?? "",
     medidas: obra?.medidas ?? "",
     anio: obra?.anio ? String(obra.anio) : String(new Date().getFullYear()),
-    categoria: obra?.categoria ?? "",
+    categoria: obra?.categoria ?? "piezas-unicas",
     precio: obra?.precio != null ? String(obra.precio) : "",
     estado: obra?.estado ?? "disponible",
     destacada: obra?.destacada ?? false,
@@ -56,7 +63,12 @@ function aInput(v: Valores): ObraInput {
   };
 }
 
-function Formulario({ obra, categorias }: { obra: Obra | null; categorias: string[] }) {
+const claseOpcion = (activa: boolean) =>
+  `cursor-pointer rounded-full border-2 px-4 py-2 text-sm font-semibold transition has-focus-visible:outline-2 has-focus-visible:outline-oxido ${
+    activa ? "border-tinta bg-tinta text-papel" : "border-tinta/15 bg-white hover:border-tinta/40"
+  }`;
+
+function Formulario({ obra }: { obra: Obra | null }) {
   const navigate = useNavigate();
   const { state } = useLocation();
   const [valores, setValores] = useState(() => valoresIniciales(obra));
@@ -183,34 +195,33 @@ function Formulario({ obra, categorias }: { obra: Obra | null; categorias: strin
               ayuda="Vacío = «Consultar precio»."
               {...texto("precio")}
             />
-            <div>
-              <Campo
-                label="Categoría"
-                opcional
-                list="categorias"
-                placeholder="Lámparas, Esculturas…"
-                {...texto("categoria")}
-              />
-              <datalist id="categorias">
-                {categorias.map((c) => (
-                  <option key={c} value={c} />
-                ))}
-              </datalist>
-            </div>
           </div>
+
+          <fieldset>
+            <legend className="campo-label">Sección</legend>
+            <div className="flex flex-wrap gap-2">
+              {CATEGORIAS_OBRA.map((categoria) => (
+                <label key={categoria} className={claseOpcion(valores.categoria === categoria)}>
+                  <input
+                    type="radio"
+                    name="categoria"
+                    value={categoria}
+                    checked={valores.categoria === categoria}
+                    onChange={() => set("categoria", categoria)}
+                    className="sr-only"
+                  />
+                  {ETIQUETA_CATEGORIA_OBRA[categoria]}
+                </label>
+              ))}
+            </div>
+            {errores.categoria && <p className="campo-error">{errores.categoria}</p>}
+          </fieldset>
 
           <fieldset>
             <legend className="campo-label">Estado</legend>
             <div className="flex flex-wrap gap-2">
               {ESTADOS_OBRA.map((estado) => (
-                <label
-                  key={estado}
-                  className={`cursor-pointer rounded-full border-2 px-4 py-2 text-sm font-semibold transition has-focus-visible:outline-2 has-focus-visible:outline-oxido ${
-                    valores.estado === estado
-                      ? "border-tinta bg-tinta text-papel"
-                      : "border-tinta/15 bg-white hover:border-tinta/40"
-                  }`}
-                >
+                <label key={estado} className={claseOpcion(valores.estado === estado)}>
                   <input
                     type="radio"
                     name="estado"
@@ -291,12 +302,8 @@ export default function ObraForm() {
     () => (idNumero ? api.admin.obra(idNumero) : Promise.resolve(null)),
     [idNumero],
   );
-  const obras = useApi(() => api.admin.obras(), []);
-  const categorias = [
-    ...new Set((obras.data ?? []).map((o) => o.categoria).filter((c): c is string => !!c)),
-  ];
 
   if (obra.error) return <MensajeError error={obra.error} reintentar={obra.recargar} />;
   if (obra.cargando) return <Cargando />;
-  return <Formulario key={idNumero ?? "nueva"} obra={obra.data} categorias={categorias} />;
+  return <Formulario key={idNumero ?? "nueva"} obra={obra.data} />;
 }

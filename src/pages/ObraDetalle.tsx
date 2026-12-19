@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Link, useParams } from "react-router";
+import { ETIQUETA_CATEGORIA_OBRA } from "@shared/constantes";
 import { formatPrecio } from "@shared/formato";
 import type { Medio, Obra } from "@shared/tipos";
 import { mensajeConsultaObra, urlWhatsapp } from "@shared/whatsapp";
@@ -149,9 +150,15 @@ export default function ObraDetalle() {
   return (
     <div className="contenedor pt-6 sm:pt-10">
       <nav aria-label="Ruta" className="mb-6 text-sm text-tinta-suave">
-        <Link to="/obras" className="hover:text-oxido-oscuro">
-          ← Todas las obras
-        </Link>
+        {obra?.categoria ? (
+          <Link to={`/${obra.categoria}`} className="hover:text-oxido-oscuro">
+            ← {ETIQUETA_CATEGORIA_OBRA[obra.categoria]}
+          </Link>
+        ) : (
+          <Link to="/obras" className="hover:text-oxido-oscuro">
+            ← Todas las obras
+          </Link>
+        )}
       </nav>
 
       {error ? (
@@ -164,7 +171,11 @@ export default function ObraDetalle() {
 
           <div className="lg:sticky lg:top-24 lg:self-start">
             <div className="flex flex-wrap items-center gap-3">
-              {obra.categoria && <span className="cinta">{obra.categoria}</span>}
+              {obra.categoria && (
+                <Link to={`/${obra.categoria}`} className="cinta hover:bg-papel-oscuro">
+                  {ETIQUETA_CATEGORIA_OBRA[obra.categoria]}
+                </Link>
+              )}
               <EstadoSello estado={obra.estado} />
             </div>
             <h1 className="mt-5 text-4xl leading-tight font-extrabold tracking-tight sm:text-5xl">

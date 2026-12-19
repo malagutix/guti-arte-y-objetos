@@ -10,12 +10,14 @@
 //   node scripts/importar-obras.ts <carpeta> --dry-run          (muestra qué cargaría, sin tocar nada)
 //   GUTI_ADMIN_PASSWORD=... node scripts/importar-obras.ts <carpeta> [--url http://localhost:5173]
 //                                                         [--estado oculta|disponible]
-// Por defecto las obras se crean ocultas, para que no aparezcan en la web hasta completarlas.
+//                                                         [--categoria piezas-unicas|utilitario-y-decoracion]
+// Por defecto las obras se crean ocultas, para que no aparezcan en la web hasta completarlas,
+// y en la sección Piezas únicas (después se puede cambiar en el panel).
 import { readdirSync, readFileSync } from "node:fs";
 import { extname, join } from "node:path";
 import { parseArgs } from "node:util";
 import sharp from "sharp";
-import { ESTADOS_OBRA } from "../shared/constantes.ts";
+import { CATEGORIAS_OBRA, ESTADOS_OBRA } from "../shared/constantes.ts";
 import type { ObraInput } from "../shared/schemas.ts";
 
 const EXTENSIONES = new Set([".jpg", ".jpeg", ".png", ".webp"]);
@@ -104,6 +106,7 @@ const { values, positionals } = parseArgs({
   options: {
     url: { type: "string", default: "http://localhost:5173" },
     estado: { type: "string", default: "oculta" },
+    categoria: { type: "string", default: "piezas-unicas" },
     "dry-run": { type: "boolean", default: false },
   },
 });
@@ -116,6 +119,12 @@ if (!carpeta) {
 const estado = values.estado as ObraInput["estado"];
 if (!ESTADOS_OBRA.includes(estado)) {
   console.error(`Estado inválido: ${values.estado}. Opciones: ${ESTADOS_OBRA.join(", ")}`);
+  process.exit(1);
+}
+
+const categoria = values.categoria as ObraInput["categoria"];
+if (!CATEGORIAS_OBRA.includes(categoria)) {
+  console.error(`Sección inválida: ${values.categoria}. Opciones: ${CATEGORIAS_OBRA.join(", ")}`);
   process.exit(1);
 }
 
@@ -138,7 +147,7 @@ const existentes = new Set(
   ((await (await admin.pedir("/obras")).json()) as { titulo: string }[]).map((o) => o.titulo),
 );
 
-console.log(`\nCargando en ${url} con estado «${estado}»...`);
+console.log(`\nCargando en ${url} con estado «${estado}» en la sección «${categoria}»...`);
 // El sitio muestra primero las más nuevas: se crean al revés para que queden en orden alfabético.
 for (const obra of [...obras].reverse()) {
   if (existentes.has(obra.titulo)) {
@@ -147,6 +156,7 @@ for (const obra of [...obras].reverse()) {
   }
   const datos: ObraInput = {
     titulo: obra.titulo,
+    categoria,
     estado,
     precio: null,
     anio: null,

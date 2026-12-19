@@ -37,6 +37,18 @@ export const sitio = {
     ],
   },
 
+  // Textos de cada sección de la tienda (las rutas y los nombres están en shared/constantes).
+  secciones: {
+    "piezas-unicas": {
+      texto:
+        "Esculturas y obras de vidrio hechas una sola vez: peces, ballenas y paisajes del mar que no se repiten.",
+    },
+    "utilitario-y-decoracion": {
+      texto:
+        "Fuentes, centros de mesa, porta jazmines y tutores para el jardín: objetos de vidrio para usar y disfrutar todos los días.",
+    },
+  },
+
   comoPedir: [
     { titulo: "Elegí", texto: "Recorré las obras y sumá las que te gusten a tu pedido." },
     {

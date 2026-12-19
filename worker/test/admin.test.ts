@@ -49,7 +49,7 @@ describe("admin de obras", () => {
       materiales: "Latas",
       medidas: null,
       anio: "2025",
-      categoria: "Lámparas",
+      categoria: "utilitario-y-decoracion",
       precio: 1000,
       estado: "oculta",
       destacada: false,
@@ -140,6 +140,27 @@ describe("admin de obras", () => {
     });
     expect(borrado.status).toBe(204);
     expect(await env.MEDIA.head(clave)).toBeNull();
+  });
+
+  it("exige que la obra esté en una de las dos secciones", async () => {
+    const cookie = await iniciarSesion();
+    const datos = {
+      titulo: "Sin sección",
+      estado: "oculta",
+      destacada: false,
+      orden: 0,
+      precio: null,
+      anio: null,
+    };
+    for (const categoria of [undefined, "", "Lámparas"]) {
+      const res = await pedir(
+        "/api/admin/obras",
+        json("POST", { ...datos, categoria }, { Cookie: cookie }),
+      );
+      expect(res.status).toBe(400);
+      const cuerpo = (await res.json()) as { campos: Record<string, string> };
+      expect(cuerpo.campos.categoria).toBe("Elegí la sección de la obra.");
+    }
   });
 
   it("no deja borrar obras que tienen pedidos", async () => {

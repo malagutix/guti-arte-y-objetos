@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link, NavLink, Outlet, ScrollRestoration, useLocation } from "react-router";
+import { CATEGORIAS_OBRA, ETIQUETA_CATEGORIA_OBRA } from "@shared/constantes";
 import { urlWhatsapp } from "@shared/whatsapp";
 import { sitio } from "../content/sitio";
 import { useCarrito } from "../hooks/useCarrito";
@@ -14,7 +15,7 @@ import {
 } from "./Iconos";
 
 const NAV = [
-  { a: "/obras", texto: "Obras" },
+  ...CATEGORIAS_OBRA.map((c) => ({ a: `/${c}`, texto: ETIQUETA_CATEGORIA_OBRA[c] })),
   { a: "/sobre", texto: "Sobre Guti" },
   { a: "/contacto", texto: "Contacto" },
 ];

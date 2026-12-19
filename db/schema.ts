@@ -1,6 +1,6 @@
 import { sql } from "drizzle-orm";
 import { check, index, integer, primaryKey, sqliteTable, text } from "drizzle-orm/sqlite-core";
-import { ESTADOS_OBRA, ESTADOS_PEDIDO, TIPOS_MEDIO } from "../shared/constantes";
+import { CATEGORIAS_OBRA, ESTADOS_OBRA, ESTADOS_PEDIDO, TIPOS_MEDIO } from "../shared/constantes";
 
 const ahora = sql`(datetime('now'))`;
 
@@ -15,7 +15,7 @@ export const obras = sqliteTable(
     materiales: text("materiales"), // materiales reciclados usados
     medidas: text("medidas"), // ej. "40 x 30 x 10 cm"
     anio: integer("anio"),
-    categoria: text("categoria"),
+    categoria: text("categoria", { enum: CATEGORIAS_OBRA }), // sección de la tienda
     precio: integer("precio"), // ARS sin decimales; null = "consultar precio"
     estado: text("estado", { enum: ESTADOS_OBRA }).notNull().default("disponible"),
     destacada: integer("destacada", { mode: "boolean" }).notNull().default(false),

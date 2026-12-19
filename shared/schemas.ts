@@ -1,7 +1,7 @@
 // Esquemas Zod compartidos por el front y la API: son el contrato entre ambos.
 import { z } from "zod";
 import es from "zod/v4/locales/es.js";
-import { ESTADOS_OBRA, ESTADOS_PEDIDO, MAX_OBRAS_POR_PEDIDO } from "./constantes";
+import { CATEGORIAS_OBRA, ESTADOS_OBRA, ESTADOS_PEDIDO, MAX_OBRAS_POR_PEDIDO } from "./constantes";
 
 // Mensajes de error genéricos de Zod en español.
 z.config(es());
@@ -68,7 +68,7 @@ export const filtrosObrasSchema = z.object({
     .enum(["1", "0", "true", "false"])
     .optional()
     .transform((v) => (v === undefined ? undefined : v === "1" || v === "true")),
-  categoria: z.string().trim().max(60).optional(),
+  categoria: z.enum(CATEGORIAS_OBRA).optional(),
 });
 
 // ─── Admin ──────────────────────────────────────────────────────────────────
@@ -104,7 +104,7 @@ export const obraInputSchema = z.object({
     ])
     .transform((valor) => (valor === "" || valor == null ? null : valor))
     .pipe(z.union([z.number().int().min(1950).max(2100), z.null()])),
-  categoria: textoOpcional(60, "La categoría"),
+  categoria: z.enum(CATEGORIAS_OBRA, "Elegí la sección de la obra."),
   precio: z
     .number()
     .int("El precio va sin decimales.")

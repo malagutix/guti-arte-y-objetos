@@ -30,10 +30,10 @@ export async function cargarObras() {
     env.DB.prepare("DELETE FROM intentos"),
     env.DB.prepare(
       `INSERT INTO obras (id, slug, titulo, precio, estado, destacada, orden, categoria) VALUES
-        (1, 'lampara', 'Lámpara', 45000, 'disponible', 1, 1, 'Lámparas'),
-        (2, 'pez', 'Pez', 28000, 'disponible', 0, 2, 'Esculturas'),
-        (3, 'ciudad', 'Ciudad', 35000, 'vendida', 0, 3, 'Cuadros'),
-        (4, 'reloj', 'Reloj', NULL, 'disponible', 1, 4, 'Objetos'),
+        (1, 'lampara', 'Lámpara', 45000, 'disponible', 1, 1, 'utilitario-y-decoracion'),
+        (2, 'pez', 'Pez', 28000, 'disponible', 0, 2, 'piezas-unicas'),
+        (3, 'ciudad', 'Ciudad', 35000, 'vendida', 0, 3, 'piezas-unicas'),
+        (4, 'reloj', 'Reloj', NULL, 'disponible', 1, 4, 'utilitario-y-decoracion'),
         (5, 'secreta', 'Secreta', 10000, 'oculta', 1, 5, NULL)`,
     ),
     env.DB.prepare(

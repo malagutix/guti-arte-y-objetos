@@ -7,6 +7,15 @@ export type EstadoPedido = (typeof ESTADOS_PEDIDO)[number];
 export const TIPOS_MEDIO = ["imagen", "video"] as const;
 export type TipoMedio = (typeof TIPOS_MEDIO)[number];
 
+// Secciones de la tienda. El valor es también la ruta de la sección (/piezas-unicas).
+export const CATEGORIAS_OBRA = ["piezas-unicas", "utilitario-y-decoracion"] as const;
+export type CategoriaObra = (typeof CATEGORIAS_OBRA)[number];
+
+export const ETIQUETA_CATEGORIA_OBRA: Record<CategoriaObra, string> = {
+  "piezas-unicas": "Piezas únicas",
+  "utilitario-y-decoracion": "Utilitario y decoración",
+};
+
 export const ETIQUETA_ESTADO_OBRA: Record<EstadoObra, string> = {
   disponible: "Disponible",
   reservada: "Reservada",

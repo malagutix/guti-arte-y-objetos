@@ -31,12 +31,16 @@ describe("GET /api/obras", () => {
     const destacadas = (await (await pedir("/api/obras?destacada=1")).json()) as ObraResumen[];
     expect(destacadas.map((o) => o.slug)).toEqual(["lampara", "reloj"]);
 
-    const cuadros = (await (await pedir("/api/obras?categoria=Cuadros")).json()) as ObraResumen[];
-    expect(cuadros.map((o) => o.slug)).toEqual(["ciudad"]);
+    const utilitarias = (await (
+      await pedir("/api/obras?categoria=utilitario-y-decoracion")
+    ).json()) as ObraResumen[];
+    expect(utilitarias.map((o) => o.slug)).toEqual(["lampara", "reloj"]);
+    expect(utilitarias[0].categoria).toBe("utilitario-y-decoracion");
   });
 
   it("rechaza filtros inválidos", async () => {
     expect((await pedir("/api/obras?estado=oculta")).status).toBe(400);
+    expect((await pedir("/api/obras?categoria=Cuadros")).status).toBe(400);
   });
 });
 

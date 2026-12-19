@@ -1,5 +1,5 @@
 import { Link } from "react-router";
-import { ETIQUETA_ESTADO_OBRA } from "@shared/constantes";
+import { ETIQUETA_CATEGORIA_OBRA, ETIQUETA_ESTADO_OBRA } from "@shared/constantes";
 import { formatPrecio } from "@shared/formato";
 import { Cargando, MensajeError, Vacio } from "../../components/Estados";
 import { Imagen } from "../../components/Imagen";
@@ -55,7 +55,7 @@ export default function ObrasAdmin() {
                     </p>
                     <p className="text-sm text-tinta-suave">
                       {formatPrecio(obra.precio)}
-                      {obra.categoria && ` · ${obra.categoria}`}
+                      {obra.categoria && ` · ${ETIQUETA_CATEGORIA_OBRA[obra.categoria]}`}
                     </p>
                   </div>
                   <span

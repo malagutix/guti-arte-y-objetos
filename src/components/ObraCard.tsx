@@ -1,10 +1,20 @@
 import { Link } from "react-router";
+import { ETIQUETA_CATEGORIA_OBRA } from "@shared/constantes";
 import { formatPrecio } from "@shared/formato";
 import type { ObraResumen } from "@shared/tipos";
 import { EstadoSello } from "./EstadoSello";
 import { Imagen } from "./Imagen";
 
-export function ObraCard({ obra, prioridad = false }: { obra: ObraResumen; prioridad?: boolean }) {
+export function ObraCard({
+  obra,
+  prioridad = false,
+  mostrarCategoria = true,
+}: {
+  obra: ObraResumen;
+  prioridad?: boolean;
+  /** En la página de una sección no hace falta repetir a qué sección pertenece. */
+  mostrarCategoria?: boolean;
+}) {
   const noDisponible = obra.estado !== "disponible";
   return (
     <Link to={`/obras/${obra.slug}`} className="group block focus-visible:outline-none">
@@ -28,7 +38,9 @@ export function ObraCard({ obra, prioridad = false }: { obra: ObraResumen; prior
           {obra.estado === "vendida" ? "" : formatPrecio(obra.precio)}
         </p>
       </div>
-      {obra.categoria && <p className="mt-0.5 text-sm text-tinta-suave">{obra.categoria}</p>}
+      {mostrarCategoria && obra.categoria && (
+        <p className="mt-0.5 text-sm text-tinta-suave">{ETIQUETA_CATEGORIA_OBRA[obra.categoria]}</p>
+      )}
     </Link>
   );
 }

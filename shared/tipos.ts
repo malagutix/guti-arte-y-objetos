@@ -1,5 +1,5 @@
 // Formas de las respuestas de la API.
-import type { EstadoObra, EstadoPedido, TipoMedio } from "./constantes";
+import type { CategoriaObra, EstadoObra, EstadoPedido, TipoMedio } from "./constantes";
 
 export interface Medio {
   id: number;
@@ -19,7 +19,7 @@ export interface ObraResumen {
   id: number;
   slug: string;
   titulo: string;
-  categoria: string | null;
+  categoria: CategoriaObra | null;
   anio: number | null;
   precio: number | null;
   estado: EstadoObra;

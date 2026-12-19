@@ -1,4 +1,5 @@
 import { Link } from "react-router";
+import { CATEGORIAS_OBRA, ETIQUETA_CATEGORIA_OBRA } from "@shared/constantes";
 import type { ObraResumen } from "@shared/tipos";
 import { urlWhatsapp } from "@shared/whatsapp";
 import { GrillaCargando, MensajeError } from "../components/Estados";
@@ -51,10 +52,54 @@ function Collage({ obras }: { obras: ObraResumen[] }) {
   );
 }
 
+/** Las dos puertas de la tienda, cada una con la foto de una de sus obras. */
+function Secciones({ obras }: { obras?: ObraResumen[] | null }) {
+  return (
+    <section className="contenedor py-12" aria-labelledby="titulo-secciones">
+      <h2 id="titulo-secciones" className="sr-only">
+        Secciones de la tienda
+      </h2>
+      <div className="grid gap-6 sm:grid-cols-2">
+        {CATEGORIAS_OBRA.map((categoria) => {
+          const portada = obras?.find((o) => o.categoria === categoria && o.imagen);
+          return (
+            <Link
+              key={categoria}
+              to={`/${categoria}`}
+              className="group relative block overflow-hidden rounded-2xl bg-vidrio text-papel focus-visible:outline-offset-4"
+            >
+              {portada && (
+                <Imagen
+                  medio={portada.imagen}
+                  alt=""
+                  sizes="(min-width: 640px) 50vw, 92vw"
+                  className="aspect-[4/3] w-full object-cover opacity-90 transition duration-500 ease-suave group-hover:scale-[1.03]"
+                />
+              )}
+              {!portada && <div className="aspect-[4/3] w-full" />}
+              <div className="absolute inset-0 flex flex-col justify-end bg-linear-to-t from-tinta/85 via-tinta/25 to-transparent p-6 sm:p-8">
+                <h3 className="text-3xl font-extrabold sm:text-4xl">
+                  {ETIQUETA_CATEGORIA_OBRA[categoria]}
+                </h3>
+                <p className="mt-2 max-w-sm text-papel/85">{sitio.secciones[categoria].texto}</p>
+                <span className="mt-4 inline-flex items-center gap-2 font-semibold">
+                  Ver la sección{" "}
+                  <IconoFlecha className="size-4 transition group-hover:translate-x-1" />
+                </span>
+              </div>
+            </Link>
+          );
+        })}
+      </div>
+    </section>
+  );
+}
+
 export default function Home() {
   useSeo(null);
   const config = useConfig();
   const destacadas = useApi(() => api.obras({ destacada: true }), []);
+  const todas = useApi(() => api.obras(), []);
 
   return (
     <>
@@ -93,6 +138,8 @@ export default function Home() {
         </div>
         {destacadas.data && <Collage obras={destacadas.data} />}
       </section>
+
+      <Secciones obras={todas.data} />
 
       {/* Destacadas */}
       <section className="contenedor py-12" aria-labelledby="titulo-destacadas">

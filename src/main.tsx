@@ -6,6 +6,7 @@ import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { createBrowserRouter, Outlet } from "react-router";
 import { RouterProvider } from "react-router/dom";
+import { CATEGORIAS_OBRA } from "@shared/constantes";
 import { CarritoProvider } from "./components/CarritoProvider";
 import { Layout } from "./components/Layout";
 import Contacto from "./pages/Contacto";
@@ -36,6 +37,7 @@ const router = createBrowserRouter([
         children: [
           { index: true, element: <Home /> },
           { path: "obras", element: <Obras /> },
+          ...CATEGORIAS_OBRA.map((c) => ({ path: c, element: <Obras key={c} categoria={c} /> })),
           { path: "obras/:slug", element: <ObraDetalle /> },
           { path: "pedido", element: <Pedido /> },
           { path: "sobre", element: <Sobre /> },
