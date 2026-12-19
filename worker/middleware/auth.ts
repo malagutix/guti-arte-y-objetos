@@ -5,7 +5,7 @@ import { ErrorApi } from "../lib/errores";
 import type { AppEnv } from "../types";
 
 const COOKIE = "guti_sesion";
-const DURACION_SEGUNDOS = 7 * 24 * 60 * 60; // 7 días
+const DURACION_SEGUNDOS = 8 * 60 * 60; // 8 horas
 
 function secreto(c: Context<AppEnv>): string {
   const s = c.env.SESSION_SECRET;

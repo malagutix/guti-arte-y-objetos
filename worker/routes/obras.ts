@@ -4,7 +4,7 @@ import { filtrosObrasSchema } from "@shared/schemas";
 import type { Medio, Obra, ObraResumen } from "@shared/tipos";
 import { obraMedios, obras } from "../../db/schema";
 import { ErrorApi, validar } from "../lib/errores";
-import { aMedio } from "../lib/medios";
+import { aMedio, aPortada } from "../lib/medios";
 import type { AppEnv, DB } from "../types";
 
 type FilaObra = typeof obras.$inferSelect;
@@ -24,8 +24,22 @@ export function aResumen(fila: FilaObra, imagen: Medio | null): ObraResumen {
 }
 
 export function aObra(fila: FilaObra, medios: Medio[]): Obra {
+  const foto = medios.find((m) => m.tipo === "imagen");
+  const video = medios.find((m) => m.tipo === "video" && m.urlMini);
+  const portada =
+    foto ??
+    (video
+      ? {
+          ...video,
+          tipo: "imagen" as const,
+          url: video.urlMini!,
+          urlMini: null,
+          ancho: null,
+          alto: null,
+        }
+      : null);
   return {
-    ...aResumen(fila, medios.find((m) => m.tipo === "imagen") ?? null),
+    ...aResumen(fila, portada),
     descripcion: fila.descripcion,
     materiales: fila.materiales,
     medidas: fila.medidas,
@@ -36,15 +50,24 @@ export function aObra(fila: FilaObra, medios: Medio[]): Obra {
 
 /** Primera imagen de cada obra, en una sola consulta. */
 export async function primerasImagenes(db: DB, ids: number[]): Promise<Map<number, Medio>> {
-  const mapa = new Map<number, Medio>();
-  if (ids.length === 0) return mapa;
+  const fotos = new Map<number, Medio>();
+  const portadasVideo = new Map<number, Medio>();
+  if (ids.length === 0) return new Map();
   const filas = await db
     .select()
     .from(obraMedios)
-    .where(and(inArray(obraMedios.obraId, ids), eq(obraMedios.tipo, "imagen")))
+    .where(inArray(obraMedios.obraId, ids))
     .orderBy(asc(obraMedios.orden), asc(obraMedios.id));
   for (const fila of filas) {
-    if (!mapa.has(fila.obraId)) mapa.set(fila.obraId, aMedio(fila));
+    const portada = aPortada(fila);
+    if (!portada) continue;
+    if (fila.tipo === "imagen" && !fotos.has(fila.obraId)) fotos.set(fila.obraId, portada);
+    else if (!portadasVideo.has(fila.obraId)) portadasVideo.set(fila.obraId, portada);
+  }
+  const mapa = new Map<number, Medio>();
+  for (const id of ids) {
+    const portada = fotos.get(id) ?? portadasVideo.get(id);
+    if (portada) mapa.set(id, portada);
   }
   return mapa;
 }

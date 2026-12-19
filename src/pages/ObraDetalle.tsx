@@ -22,6 +22,7 @@ function MedioGrande({ medio, titulo }: { medio: Medio | undefined; titulo: stri
       <video
         key={medio.id}
         src={medio.url}
+        poster={medio.urlMini ?? undefined}
         controls
         playsInline
         preload="metadata"
@@ -62,9 +63,14 @@ function Galeria({ obra }: { obra: Obra }) {
                 }`}
               >
                 {m.tipo === "video" ? (
-                  <span className="flex aspect-square items-center justify-center bg-tinta text-xs font-semibold text-papel">
-                    ▶ Video
-                  </span>
+                  <video
+                    src={m.url}
+                    poster={m.urlMini ?? undefined}
+                    muted
+                    preload="metadata"
+                    className="aspect-square w-full bg-tinta object-cover"
+                    aria-hidden="true"
+                  />
                 ) : (
                   <Imagen
                     medio={m}

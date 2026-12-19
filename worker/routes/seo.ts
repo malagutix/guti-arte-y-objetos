@@ -1,5 +1,6 @@
 import { asc, ne } from "drizzle-orm";
 import { Hono } from "hono";
+import type { Context } from "hono";
 import { formatPrecio } from "@shared/formato";
 import { ETIQUETA_ESTADO_OBRA } from "@shared/constantes";
 import { obras } from "../../db/schema";
@@ -7,6 +8,10 @@ import type { AppEnv } from "../types";
 import { buscarObraPublica } from "./obras";
 
 const PAGINAS_FIJAS = ["/", "/obras", "/sobre", "/contacto"];
+
+function origenPublico(c: Context<AppEnv>): string {
+  return c.env.PUBLIC_ORIGIN || "https://gutiarteyobjetos.com";
+}
 
 function escaparXml(texto: string): string {
   return texto.replace(/[<>&'"]/g, (ch) => `&#${ch.charCodeAt(0)};`);
@@ -19,7 +24,7 @@ function resumir(texto: string, max = 160): string {
 
 export const seoRoutes = new Hono<AppEnv>()
   .get("/robots.txt", (c) => {
-    const origen = new URL(c.req.url).origin;
+    const origen = origenPublico(c);
     const lineas = [
       "User-agent: *",
       "Disallow: /admin",
@@ -30,7 +35,7 @@ export const seoRoutes = new Hono<AppEnv>()
     return c.text(`${lineas.join("\n")}\n`, 200, { "Cache-Control": "public, max-age=86400" });
   })
   .get("/sitemap.xml", async (c) => {
-    const origen = new URL(c.req.url).origin;
+    const origen = origenPublico(c);
     const filas = await c
       .get("db")
       .select({ slug: obras.slug, actualizadoEn: obras.actualizadoEn })
@@ -70,8 +75,8 @@ export const seoRoutes = new Hono<AppEnv>()
         ? `${obra.descripcion} ${detalle}`
         : detalle || "Obra hecha con materiales reciclados.",
     );
-    const url = new URL(`/obras/${obra.slug}`, c.req.url).toString();
-    const imagen = obra.imagen ? new URL(obra.imagen.url, c.req.url).toString() : null;
+    const url = new URL(`/obras/${obra.slug}`, origenPublico(c)).toString();
+    const imagen = obra.imagen ? new URL(obra.imagen.url, origenPublico(c)).toString() : null;
 
     const setContent = (valor: string) => ({
       element(el: Element) {
@@ -91,7 +96,10 @@ export const seoRoutes = new Hono<AppEnv>()
       .on('meta[property="og:type"]', setContent("product"));
 
     // Etiquetas que solo tienen sentido en la página de una obra.
-    const extra = [`<meta property="og:url" content="${escaparXml(url)}">`];
+    const extra = [
+      `<link rel="canonical" href="${escaparXml(url)}">`,
+      `<meta property="og:url" content="${escaparXml(url)}">`,
+    ];
     if (imagen) {
       extra.push(`<meta property="og:image" content="${escaparXml(imagen)}">`);
       if (obra.imagen?.ancho && obra.imagen.alto) {

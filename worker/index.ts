@@ -18,6 +18,7 @@ const api = new Hono<AppEnv>()
       whatsappNumber: c.env.WHATSAPP_NUMBER,
       instagramUrl: c.env.INSTAGRAM_URL,
       catalogoUrl: c.env.CATALOGO_URL,
+      turnstileSiteKey: c.env.TURNSTILE_SITE_KEY ?? "",
     };
     return c.json(config);
   })
@@ -31,8 +32,50 @@ const api = new Hono<AppEnv>()
 
 const app = new Hono<AppEnv>()
   .use(async (c, next) => {
+    const url = new URL(c.req.url);
+    if (url.hostname === "www.gutiarteyobjetos.com") {
+      url.hostname = "gutiarteyobjetos.com";
+      return c.redirect(url.toString(), 301);
+    }
+    await next();
+  })
+  .use(async (c, next) => {
     c.set("db", drizzle(c.env.DB, { schema }));
     await next();
+  })
+  .use(async (c, next) => {
+    await next();
+    const respuesta = c.res;
+    const headers = new Headers(respuesta.headers);
+    headers.set(
+      "Content-Security-Policy",
+      [
+        "default-src 'self'",
+        "base-uri 'self'",
+        "object-src 'none'",
+        "frame-ancestors 'none'",
+        "frame-src 'self' https://challenges.cloudflare.com",
+        "script-src 'self' https://challenges.cloudflare.com",
+        "style-src 'self' 'unsafe-inline'",
+        "img-src 'self' data: blob:",
+        "media-src 'self' blob:",
+        "connect-src 'self' https://challenges.cloudflare.com",
+        "form-action 'self'",
+      ].join("; "),
+    );
+    headers.set("Cross-Origin-Opener-Policy", "same-origin");
+    headers.set("Referrer-Policy", "strict-origin-when-cross-origin");
+    headers.set("X-Content-Type-Options", "nosniff");
+    headers.set("X-Frame-Options", "DENY");
+    headers.set("Permissions-Policy", "camera=(), microphone=(), geolocation=()");
+    if (new URL(c.req.url).protocol === "https:") {
+      headers.set("Strict-Transport-Security", "max-age=31536000; includeSubDomains");
+    }
+    c.res = new Response(respuesta.body, {
+      status: respuesta.status,
+      statusText: respuesta.statusText,
+      headers,
+    });
   })
   .route("/api", api)
   .route("/media", mediaRoutes)
