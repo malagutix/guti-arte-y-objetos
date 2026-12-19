@@ -24,15 +24,16 @@ function Logo() {
   return (
     <Link
       to="/"
-      className="group flex items-baseline gap-2"
+      className="group inline-flex items-center"
       aria-label="Guti · Arte y Objetos, inicio"
     >
-      <span className="font-display text-3xl leading-none font-extrabold tracking-tight">
-        Guti<span className="text-oxido">.</span>
-      </span>
-      <span className="hidden font-mono text-[0.7rem] tracking-[0.2em] text-tinta-suave uppercase sm:inline">
-        Arte y Objetos
-      </span>
+      <img
+        src="/logo-guti.png"
+        alt=""
+        width="298"
+        height="291"
+        className="h-14 w-auto transition-transform duration-200 ease-suave group-hover:-rotate-2"
+      />
     </Link>
   );
 }
@@ -141,9 +142,13 @@ function Footer() {
     <footer className="mt-24 bg-tinta text-papel">
       <div className="contenedor grid gap-10 py-14 md:grid-cols-[1.3fr_1fr_1fr]">
         <div>
-          <p className="font-display text-4xl font-extrabold">
-            Guti<span className="text-oxido">.</span>
-          </p>
+          <img
+            src="/logo-guti.png"
+            alt="Guti · Arte y Objetos"
+            width="298"
+            height="291"
+            className="h-20 w-auto"
+          />
           <p className="mt-3 max-w-xs text-papel/75">
             Arte y objetos hechos a mano con materiales reciclados, en {sitio.ciudad}.
           </p>
