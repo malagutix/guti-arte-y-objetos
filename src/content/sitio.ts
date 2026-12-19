@@ -1,5 +1,5 @@
 // Textos del sitio que no se cargan desde /admin.
-// ⚠️ PENDIENTE: son textos provisorios. Reemplazarlos por la bio y las palabras reales del artista.
+// Escritos con el lenguaje de las publicaciones de Guti en Instagram: conviene que los revise.
 
 export const sitio = {
   nombre: "Guti",
@@ -8,31 +8,35 @@ export const sitio = {
   instagramUsuario: "@guti.arteyobjetos",
 
   inicio: {
-    bajada: "Mar del Plata · Arte con materiales reciclados",
-    titulo: ["Lo que alguien tiró,", "convertido en", "obra."],
+    bajada: "Mar del Plata · Vitrofusión y arte marino",
+    titulo: ["Vidrio, madera", "y un poco de", "mar."],
     texto:
-      "Lámparas, esculturas y objetos hechos a mano con latas, maderas, vidrios y piezas que encontraron una segunda vida en el taller. Cada obra es única.",
+      "Peces, medusas, veleros y objetos para la casa y el jardín, hechos a mano en el taller con vidrio fundido, madera y hierro. Cada pieza es única.",
   },
 
   sobre: {
-    titulo: "Arte que empieza en la basura",
+    titulo: "Hecho a mano, cerca del mar",
     parrafos: [
-      "Guti trabaja con lo que otros descartan: latas, tapitas, maderas de cajón, vidrios, piezas de bicicleta y todo lo que el mar y la ciudad dejan por el camino.",
-      "Cada obra empieza con un material y una pregunta: ¿qué puede llegar a ser esto? A partir de ahí, el proceso es lento y artesanal. Se limpia, se corta, se dobla y se ensambla a mano, respetando las marcas y el desgaste de cada pieza, que son parte de su historia.",
-      "Por eso no hay dos obras iguales. Cuando una se vende, no se repite.",
+      "Soy Guti y trabajo en mi taller de Mar del Plata, entre vidrios de colores, maderas y herramientas. Casi todo lo que hago tiene algo de mar: peces, medusas, cachalotes, veleros y las lanchitas amarillas del puerto.",
+      "Mis piezas nacen de la vitrofusión: corto el vidrio, lo combino con colores y agregados, y lo fundo en el horno hasta que toma forma. Después lo acompaño con madera, hierro y alambre de cobre o de fardo, buscando colores y texturas que recuerden a lo que el mar deja en la orilla.",
+      "También hago objetos para usar todos los días: fuentes, centros de mesa, porta jazmines y tutores que llenan el jardín de visitas.",
+      "Cada pieza es única y está hecha a mano de principio a fin. Si te gusta alguna, o la querés en otro color o medida, escribime y lo charlamos.",
     ],
     filosofia: [
       {
-        titulo: "Recuperar",
-        texto: "Los materiales se rescatan de la calle, de amigos, de talleres y de la costa.",
+        titulo: "Imaginar",
+        texto:
+          "Todo empieza con una idea, un color o un recuerdo del mar: una medusa, un cardumen, las lanchitas del puerto…",
       },
       {
-        titulo: "Transformar",
-        texto: "Se trabajan a mano, sin esconder su origen: el óxido y las marcas también cuentan.",
+        titulo: "Fundir",
+        texto:
+          "Corto y armo el vidrio, y en el horno se funde hasta tomar forma. Ahí aparecen los colores, las burbujas y las texturas.",
       },
       {
-        titulo: "Darles otra vida",
-        texto: "Lo que iba a la basura vuelve a una casa, esta vez para quedarse.",
+        titulo: "Terminar a mano",
+        texto:
+          "Le sumo madera, hierro o alambre, y la pieza queda lista para seguir viaje hacia una nueva casa.",
       },
     ],
   },

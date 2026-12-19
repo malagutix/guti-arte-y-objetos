@@ -6,7 +6,7 @@ export default function NoEncontrada() {
   return (
     <div className="contenedor flex flex-col items-center py-24 text-center">
       <p className="sello border-oxido text-oxido-oscuro">Error 404</p>
-      <h1 className="mt-8 text-4xl font-extrabold sm:text-5xl">Esta página se fue a reciclar</h1>
+      <h1 className="mt-8 text-4xl font-extrabold sm:text-5xl">Esta página se la llevó la marea</h1>
       <p className="mt-4 max-w-md text-lg text-tinta-suave">
         No encontramos lo que buscabas. Puede que la obra ya no esté publicada o que el link tenga
         un error.

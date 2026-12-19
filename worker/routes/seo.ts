@@ -79,7 +79,7 @@ export const seoRoutes = new Hono<AppEnv>()
     const descripcion = resumir(
       obra.descripcion
         ? `${obra.descripcion} ${detalle}`
-        : detalle || "Obra hecha con materiales reciclados.",
+        : detalle || "Pieza hecha a mano en Mar del Plata.",
     );
     const url = new URL(`/obras/${obra.slug}`, origenPublico(c)).toString();
     const imagen = obra.imagen ? new URL(obra.imagen.url, origenPublico(c)).toString() : null;

@@ -106,7 +106,8 @@ No ejecutar `npm run db:seed -- --remote`: borra obras, pedidos y consultas de p
 
 ### 🔴 Textos del artista
 
-Reemplazar los textos provisorios de inicio y "Sobre Guti" en `src/content/sitio.ts`.
+Los textos de inicio y "Sobre Guti" (`src/content/sitio.ts`) se escribieron imitando el lenguaje de
+las publicaciones de Instagram del artista, sin hacer foco en el reciclado. Falta que Guti los revise.
 
 Revisar especialmente la frase sobre el pago, la entrega y el retiro en Mar del Plata.
 

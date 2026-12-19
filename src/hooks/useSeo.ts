@@ -2,7 +2,7 @@ import { useEffect } from "react";
 
 const SITIO = "Guti · Arte y Objetos";
 const DESCRIPCION_BASE =
-  "Obras y objetos hechos a mano con materiales reciclados en Mar del Plata. Mirá las obras disponibles y hacé tu pedido por WhatsApp.";
+  "Arte en vidrio y objetos hechos a mano en Mar del Plata: vitrofusión, madera y hierro con inspiración marina. Mirá las obras disponibles y hacé tu pedido por WhatsApp.";
 
 function setMeta(selector: string, atributo: string, valor: string) {
   let el = document.head.querySelector<HTMLMetaElement>(selector);
@@ -20,9 +20,7 @@ export function useSeo(titulo?: string | null, descripcion?: string | null, noIn
   useEffect(() => {
     const origen = "https://gutiarteyobjetos.com";
     const url = new URL(window.location.pathname + window.location.search, origen).toString();
-    const tituloCompleto = titulo
-      ? `${titulo} · ${SITIO}`
-      : `${SITIO} — Arte con materiales reciclados`;
+    const tituloCompleto = titulo ? `${titulo} · ${SITIO}` : `${SITIO} — Vitrofusión y arte marino`;
     let canonical = document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]');
     if (!canonical) {
       canonical = document.createElement("link");

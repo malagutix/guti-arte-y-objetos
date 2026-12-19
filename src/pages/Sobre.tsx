@@ -5,7 +5,7 @@ import { useSeo } from "../hooks/useSeo";
 export default function Sobre() {
   useSeo(
     "Sobre Guti",
-    "Conocé a Guti, el proceso y la filosofía detrás de sus obras hechas con materiales reciclados.",
+    "Conocé a Guti y su taller en Mar del Plata: piezas de vitrofusión, madera y hierro hechas a mano, con el mar como inspiración.",
   );
   return (
     <>
@@ -62,7 +62,7 @@ export default function Sobre() {
           />
           <div className="flex flex-col justify-center rounded-lg bg-oxido p-8 text-white sm:p-10">
             <p className="font-display text-3xl leading-tight font-extrabold">
-              ¿Tenés materiales que no usás? ¿Querés una obra por encargo?
+              ¿Te gusta una pieza en otro color o medida? ¿Querés algo por encargo?
             </p>
             <Link
               to="/contacto"

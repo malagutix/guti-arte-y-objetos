@@ -79,7 +79,7 @@ export default function Contacto() {
       <p className="cinta">Contacto</p>
       <h1 className="mt-5 text-5xl font-extrabold tracking-tight sm:text-6xl">Hablemos</h1>
       <p className="mt-4 max-w-xl text-lg text-tinta-suave">
-        Consultas, encargos, materiales para donar o lo que quieras contar.
+        Consultas, encargos, otros colores o medidas, o lo que quieras contar.
       </p>
 
       <div className="mt-10 grid gap-10 lg:grid-cols-[1fr_1.2fr]">

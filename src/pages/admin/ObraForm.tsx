@@ -177,9 +177,9 @@ function Formulario({ obra }: { obra: Obra | null }) {
             {...texto("descripcion")}
           />
           <Campo
-            label="Materiales reciclados"
+            label="Materiales"
             opcional
-            placeholder="Latas, frasco de vidrio, cable textil…"
+            placeholder="Vidrio, madera recuperada, alambre de fardo…"
             {...texto("materiales")}
           />
           <div className="grid gap-5 sm:grid-cols-2">

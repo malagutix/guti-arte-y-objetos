@@ -158,7 +158,7 @@ function Footer() {
             className="h-20 w-auto"
           />
           <p className="mt-3 max-w-xs text-papel/75">
-            Arte y objetos hechos a mano con materiales reciclados, en {sitio.ciudad}.
+            Arte en vidrio y objetos hechos a mano en {sitio.ciudad}.
           </p>
         </div>
         <nav aria-label="Secciones">
