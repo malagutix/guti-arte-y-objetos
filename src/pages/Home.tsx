@@ -68,7 +68,7 @@ export default function Home() {
             {sitio.inicio.titulo[1]}{" "}
             <span className="relative inline-block text-oxido">
               {sitio.inicio.titulo[2]}
-              <Garabato className="absolute -bottom-2 left-0 h-3 w-full text-laton" />
+              <Garabato className="absolute -bottom-2 left-0 h-3 w-full text-turquesa" />
             </span>
           </h1>
           <p className="mt-7 max-w-lg text-lg text-tinta-suave">{sitio.inicio.texto}</p>
@@ -132,7 +132,7 @@ export default function Home() {
           <ol className="mt-10 grid gap-8 sm:grid-cols-3">
             {sitio.comoPedir.map((paso, i) => (
               <li key={paso.titulo} className="border-t-2 border-papel/25 pt-5">
-                <span className="font-display text-5xl font-extrabold text-laton">{i + 1}</span>
+                <span className="font-display text-5xl font-extrabold text-turquesa">{i + 1}</span>
                 <h3 className="mt-2 text-xl font-bold">{paso.titulo}</h3>
                 <p className="mt-2 text-papel/80">{paso.texto}</p>
               </li>
