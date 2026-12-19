@@ -1,15 +1,16 @@
-import { useState, type FormEvent } from "react";
+import { useCallback, useState, type FormEvent } from "react";
 import { consultaInputSchema, erroresPorCampo } from "@shared/schemas";
 import { urlWhatsapp } from "@shared/whatsapp";
 import { Campo, Honeypot } from "../components/Campo";
 import { MensajeError } from "../components/Estados";
 import { IconoCatalogo, IconoInstagram, IconoWhatsapp } from "../components/Iconos";
+import { Turnstile } from "../components/Turnstile";
 import { sitio } from "../content/sitio";
 import { useConfig } from "../hooks/useConfig";
 import { useSeo } from "../hooks/useSeo";
 import { api, ApiError } from "../lib/api";
 
-const VACIO = { nombre: "", contacto: "", mensaje: "", website: "" };
+const VACIO = { nombre: "", contacto: "", mensaje: "", website: "", turnstileToken: "" };
 
 export default function Contacto() {
   useSeo("Contacto", "Escribile a Guti por WhatsApp, Instagram o desde el formulario de contacto.");
@@ -18,6 +19,9 @@ export default function Contacto() {
   const [errores, setErrores] = useState<Record<string, string>>({});
   const [errorGeneral, setErrorGeneral] = useState<string | null>(null);
   const [estado, setEstado] = useState<"listo" | "enviando" | "enviado">("listo");
+  const cambiarTurnstile = useCallback((token: string) => {
+    setDatos((d) => ({ ...d, turnstileToken: token }));
+  }, []);
 
   const cambiar = (campo: keyof typeof VACIO) => (valor: string) => {
     setDatos((d) => ({ ...d, [campo]: valor }));
@@ -145,6 +149,7 @@ export default function Contacto() {
                 error={errores.mensaje}
               />
               <Honeypot valor={datos.website} onChange={cambiar("website")} />
+              <Turnstile siteKey={config?.turnstileSiteKey ?? ""} onToken={cambiarTurnstile} />
               <button
                 type="submit"
                 className="boton-primario w-full"

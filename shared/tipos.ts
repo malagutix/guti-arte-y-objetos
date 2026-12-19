@@ -76,6 +76,7 @@ export interface SiteConfig {
   whatsappNumber: string;
   instagramUrl: string;
   catalogoUrl: string;
+  turnstileSiteKey: string;
 }
 
 /** Cuerpo de las respuestas de error de la API. */

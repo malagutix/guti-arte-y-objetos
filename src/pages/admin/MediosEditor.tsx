@@ -5,6 +5,7 @@ import { MensajeError } from "../../components/Estados";
 import { Imagen } from "../../components/Imagen";
 import { api } from "../../lib/api";
 import { prepararImagen } from "../../lib/imagenes";
+import { prepararPortadaVideo } from "../../lib/videos";
 
 interface Props {
   obraId: number;
@@ -37,6 +38,8 @@ export function MediosEditor({ obraId, medios, onCambio }: Props) {
             throw new Error(`«${archivo.name}» pesa más de 50 MB. Probá recortarlo o comprimirlo.`);
           }
           form.append("archivo", archivo);
+          const portada = await prepararPortadaVideo(archivo);
+          form.append("mini", new File([portada], "portada.webp", { type: portada.type }));
         } else {
           const imagen = await prepararImagen(archivo);
           const extension = imagen.principal.type === "image/webp" ? "webp" : "jpg";
@@ -148,6 +151,7 @@ export function MediosEditor({ obraId, medios, onCambio }: Props) {
                 {medio.tipo === "video" ? (
                   <video
                     src={medio.url}
+                    poster={medio.urlMini ?? undefined}
                     muted
                     preload="metadata"
                     className="aspect-square w-full rounded-lg bg-tinta object-cover"

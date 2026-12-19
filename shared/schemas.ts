@@ -49,6 +49,7 @@ export const pedidoInputSchema = z.object({
     .max(MAX_OBRAS_POR_PEDIDO, `Podés pedir hasta ${MAX_OBRAS_POR_PEDIDO} obras por vez.`)
     .transform((ids) => [...new Set(ids)]),
   website: honeypot,
+  turnstileToken: z.string().trim().min(1).max(2048).optional().nullable(),
 });
 export type PedidoInput = z.input<typeof pedidoInputSchema>;
 
@@ -57,6 +58,7 @@ export const consultaInputSchema = z.object({
   contacto: texto(6, 120, "un teléfono o email", "El contacto"),
   mensaje: texto(5, 2000, "el mensaje", "El mensaje"),
   website: honeypot,
+  turnstileToken: z.string().trim().min(1).max(2048).optional().nullable(),
 });
 export type ConsultaInput = z.input<typeof consultaInputSchema>;
 
@@ -75,8 +77,6 @@ export const loginSchema = z.object({
   password: z.string().min(1, "Ingresá la contraseña.").max(200),
 });
 
-const anioActual = new Date().getFullYear();
-
 export const obraInputSchema = z.object({
   titulo: texto(1, 120, "el título", "El título"),
   slug: z
@@ -92,11 +92,18 @@ export const obraInputSchema = z.object({
   materiales: textoOpcional(500, "Los materiales"),
   medidas: textoOpcional(120, "Las medidas"),
   anio: z
-    .number()
-    .int()
-    .min(1950, "Revisá el año.")
-    .max(anioActual + 1, "Revisá el año.")
-    .nullable(),
+    .union([
+      z.number().int().min(1950).max(2100),
+      z
+        .string()
+        .trim()
+        .regex(/^\d{4}$/, "Revisá el año.")
+        .transform((valor) => Number(valor)),
+      z.literal(""),
+      z.null(),
+    ])
+    .transform((valor) => (valor === "" || valor == null ? null : valor))
+    .pipe(z.union([z.number().int().min(1950).max(2100), z.null()])),
   categoria: textoOpcional(60, "La categoría"),
   precio: z
     .number()

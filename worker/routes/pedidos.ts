@@ -5,12 +5,14 @@ import type { PedidoCreado } from "@shared/tipos";
 import { obras } from "../../db/schema";
 import { ErrorApi, leerJson, validar } from "../lib/errores";
 import { limitarPorIp } from "../lib/limite";
+import { verificarTurnstile } from "../lib/turnstile";
 import { mensajePedido, urlWhatsapp } from "../lib/whatsapp";
 import type { AppEnv } from "../types";
 
 export const pedidosRoutes = new Hono<AppEnv>().post("/", async (c) => {
   const datos = validar(pedidoInputSchema, await leerJson(c.req));
   await limitarPorIp(c, "pedido", 5, 10);
+  await verificarTurnstile(c, datos.turnstileToken);
 
   const db = c.get("db");
   const filas = await db
